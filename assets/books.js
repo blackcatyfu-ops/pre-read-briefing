@@ -542,5 +542,339 @@ window.PRE_READ_BOOKS = [
         ]
       }
     ]
+  },
+  {
+    id: "memoirs-of-hadrian",
+    title: "Memoirs of Hadrian",
+    author: "Marguerite Yourcenar",
+    year: 1951,
+    type: "fiction",
+    genres: ["Văn học", "Lịch sử"],
+    cover: "assets/covers/memoirs-of-hadrian.webp",
+    epub: "assets/epubs/memoirs-of-hadrian.epub",
+    readTime: "~2 phút đọc",
+    spoilerBoundary: "~7% Kindle - Animula Vagula Blandula (bức thư gửi \"My dear Mark\" từ buổi khám của y sĩ Hermogenes tại Villa)",
+    updatedAt: "2026-12-25",
+    teaser: "Bình minh tĩnh lặng bên hồ nước cẩm thạch ở Tibur, nơi một hoàng đế La Mã luống tuổi lặng lẽ nhìn lại thân xác, quyền lực và ký ức đời mình.",
+    context: "Hoàng đế La Mã 60 tuổi mang bệnh viết thư hồi tưởng dài cho cháu nuôi 17 tuổi. Bản tiếng Anh chuẩn của Grace Frick và Yourcenar giữ giọng văn điềm tĩnh, sang trọng và thấm đẫm tự vấn.",
+    glossary: [
+      {
+        term: "Animula Vagula Blandula",
+        ipa: "/əˈnɪmjʊlə ˈvæɡjʊlə ˈblændjʊlə/",
+        def: "Dòng đầu bài thơ Latin của Hadrian (\"Hồn nhỏ lang thang, dịu dàng\"), đặt tên cho khúc dạo đầu về thân xác và tuổi già."
+      },
+      {
+        term: "The Villa (Tibur)",
+        ipa: "/ˈtaɪbər/",
+        def: "Dinh thự nghỉ dưỡng rộng lớn ở ngoại ô Rome (Tivoli ngày nay), nơi Hoàng đế tĩnh dưỡng và viết thư."
+      },
+      {
+        term: "Dropsical heart (dropsy)",
+        def: "Chứng phù thũng suy tim gây hụt hơi, được Hadrian nhìn nhận thẳng thắn ngay mở đầu mà không né tránh."
+      },
+      {
+        term: "Trajan",
+        ipa: "/ˈtreɪdʒən/",
+        def: "Hoàng đế tiền nhiệm được nhắc thoáng qua trong ký ức săn bắn; chuyện nối ngôi được kể kỹ ở chặng sau."
+      },
+      {
+        term: "Tunic / Cloak & Roman ceremonies",
+        def: "Trang phục thường nhật đối lập lễ nghi triều chính dài hơi mà Hoàng đế phải gượng sức dự ở tuổi sáu mươi."
+      }
+    ],
+    cast: [
+      {
+        name: "Hadrian (Publius Aelius Hadrianus)",
+        ipa: "/ˈheɪdriən/",
+        role: "Người kể xưng \"I\", Hoàng đế La Mã 60 tuổi uyên bác, tự quan sát bệnh tật bằng cái nhìn tỉnh táo."
+      },
+      {
+        name: "\"My dear Mark\" (Marcus Aurelius)",
+        ipa: "/ˈmɑːrkəs ɔːˈriːliəs/",
+        role: "Chàng trai 17 tuổi nhận bức thư, cháu nuôi kiêm người kế vị tương lai."
+      },
+      {
+        name: "Hermogenes",
+        ipa: "/hɜːrˈmɒdʒəniːz/",
+        role: "Ngự y vừa trở về từ châu Á, cố lựa lời xoa dịu nhưng không qua mắt được Hoàng đế."
+      }
+    ],
+    alsoMentioned: [
+      {
+        name: "Celer",
+        ipa: "/ˈsɛlər/",
+        role: "sĩ quan phụ tá thân cận"
+      },
+      {
+        name: "Chabrias",
+        ipa: "/ˈkeɪbriəs/",
+        role: "bạn học triết già tận tụy"
+      }
+    ],
+    watchouts: [
+      "<strong>6 phần mang tựa Latin:</strong> Sách không đánh số chương và hầu như không có hội thoại trực tiếp; tên phần trích từ thơ, sử liệu và khẩu hiệu đồng xu La Mã.",
+      "<strong>Mở màn phi tuyến tính:</strong> <em>Animula Vagula Blandula</em> suy tưởng tự do qua ăn uống, giấc ngủ, cưỡi ngựa, tình yêu; tới <em>Varius Multiplex Multiformis</em> truyện mới quay về kể tiểu sử từ tuổi thơ.",
+      "<strong>Câu văn dài kiểu cổ điển:</strong> Nhiều mệnh đề cân xứng; cứ đọc chậm theo nhịp dấu chấm phẩy thay vì vội."
+    ],
+    anchors: [
+      "Cách Hadrian nói về cơ thể suy yếu như người bạn đồng hành cũ, điềm đạm và không bi lụy.",
+      "Sự song hành giữa kỷ luật khắc kỷ và niềm yêu thích nghệ thuật, trải nghiệm giác quan.",
+      "Cách một bậc đế vương tháo bỏ lớp mặt nạ nghi lễ khi đối thoại với người trẻ tuổi."
+    ],
+    checkpoints: [
+      {
+        id: "tellus-stabilita",
+        label: "Tellus Stabilita",
+        progress: "~34% Kindle",
+        spoilerBoundary: "~34% Kindle - Trang tiêu đề Tellus Stabilita (sau khi Hoàng đế Trajan băng hà)",
+        gatePrompt: "Chỉ mở khóa khi bạn đã đọc hết Varius Multiplex Multiformis (giai đoạn tuổi trẻ và thời Trajan) và vừa chạm tiêu đề Tellus Stabilita.",
+        recap: "<em>Varius Multiplex Multiformis</em> đưa người đọc qua tuổi thơ tại <strong>Italica</strong>, những năm chinh chiến dọc sông Rhine và Danube, các cuộc chiến Dacia và Parthia, cùng sự hậu thuẫn kín đáo giúp Hadrian kế vị sau khi <strong>Trajan</strong> qua đời.",
+        glossary: [
+          {
+            term: "Tellus Stabilita",
+            ipa: "/ˈtɛləs stəˈbɪlɪtə/",
+            def: "Khẩu hiệu \"Trái đất vững yên\" in trên tiền xu thời Hadrian, đánh dấu chặng củng cố biên giới thay vì mở rộng."
+          },
+          {
+            term: "Princeps / Imperator",
+            ipa: "/ˈprɪnsɛps/ · /ˌɪmpəˈrɑːtər/",
+            def: "Hai danh xưng chỉ quyền lực dân sự và quân sự tối cao của Hoàng đế La Mã."
+          },
+          {
+            term: "Hellenism",
+            def: "Niềm say mê văn hóa, triết học và kiến trúc Hy Lạp xuyên suốt thời kỳ trị vì."
+          },
+          {
+            term: "Britannia / Provinces",
+            def: "Các tỉnh biên viễn xa xôi mà Hadrian tự mình kinh lý thay vì chỉ ngồi tại Rome."
+          }
+        ],
+        cast: [
+          {
+            name: "Plotina",
+            ipa: "/ploʊˈtaɪnə/",
+            role: "Hoàng hậu góa của Trajan, trí tuệ và trung hậu, người ủng hộ bền bỉ nhất của Hadrian."
+          },
+          {
+            name: "Sabina",
+            ipa: "/səˈbaɪnə/",
+            role: "Hoàng hậu của Hadrian, cuộc hôn nhân chính trị lạnh nhạt giữa hai cá tính xa cách."
+          },
+          {
+            name: "Attianus",
+            ipa: "/ˌætiˈeɪnəs/",
+            role: "Người giám hộ cũ của Hadrian, nay giữ chức chỉ huy cấm vệ quân có ảnh hưởng lớn trong triều đình mới."
+          }
+        ],
+        watchouts: [
+          "<strong>Chuyển trục từ chiến tranh sang cai trị:</strong> Nhịp kể chuyển từ hồi ức trận mạc sang quản trị đế chế, luật pháp và những chuyến đi dài.",
+          "<strong>Tên địa danh cổ:</strong> Không cần tra bản đồ từng tỉnh lẻ; cứ bám theo mạch tư tưởng giữ hòa bình của Hoàng đế."
+        ],
+        anchors: [
+          "Khoảng cách giữa tham vọng bành trướng của Trajan và quan niệm ổn định trật tự của Hadrian.",
+          "Cảm giác cô độc đi kèm quyền lực tối cao trong chính hôn nhân và triều đình."
+        ]
+      },
+      {
+        id: "disciplina-augusta",
+        label: "Disciplina Augusta",
+        progress: "~73% Kindle",
+        spoilerBoundary: "~73% Kindle - Trang tiêu đề Disciplina Augusta (sau khi khép lại Saeculum Aureum trên sông Nile)",
+        gatePrompt: "Chỉ mở khóa khi bạn đã đọc xong Saeculum Aureum và vừa tới trang tiêu đề Disciplina Augusta.",
+        recap: "Sau thời kỳ thịnh trị, công cuộc hồi sinh nghệ thuật Hy Lạp và những chuyến vi hành êm đềm, Hadrian gắn bó sâu sắc với chàng trai trẻ <strong>Antinous</strong> (<code>/ænˈtɪnoʊəs/</code>) xứ Bithynia cho tới biến cố mất mát lớn trên sông Nile cuối <em>Saeculum Aureum</em>.",
+        glossary: [
+          {
+            term: "Disciplina Augusta",
+            ipa: "/ˌdɪsɪˈpliːnə ɔːˈɡʌstə/",
+            def: "Dòng chữ \"Kỷ luật Hoàng gia\" trên đồng xu La Mã, gọi tên tinh thần tiết chế và bền chí giữa biến động."
+          },
+          {
+            term: "Aelia Capitolina / Judaea",
+            ipa: "/ˈiːliə ˌkæpɪtəˈlaɪnə/ · /dʒuːˈdiːə/",
+            def: "Thành phố La Mã dự định dựng trên đất Jerusalem cũ và tỉnh miền đông đầy căng thẳng tôn giáo."
+          },
+          {
+            term: "Adoption & Succession",
+            def: "Truyền thống Hoàng đế La Mã chọn người kế vị qua nhận con nuôi thay vì cha truyền con nối."
+          }
+        ],
+        cast: [
+          {
+            name: "Arrian",
+            ipa: "/ˈæriən/",
+            role: "Học giả kiêm tổng đốc đáng tin cậy phụ trách vùng Biển Đen, giữ thư từ đều đặn với Hadrian."
+          },
+          {
+            name: "Lucius Ceionius",
+            ipa: "/ˈluːʃəs siːˈoʊniəs/",
+            role: "Quý tộc trẻ hào hoa, tâm giao cũ được Hadrian cân nhắc đặt niềm tin."
+          },
+          {
+            name: "Phlegon",
+            ipa: "/ˈflɛɡɒn/",
+            role: "Người thư ký thân tín lâu năm ghi chép thư từ và công việc hành chính bên cạnh Hoàng đế."
+          }
+        ],
+        watchouts: [
+          "<strong>Sắc thái trầm lắng hẳn:</strong> Sau chất thơ và ánh sáng của <em>Saeculum Aureum</em>, giọng văn trở nên khô ráo, khắc nghiệt và nặng suy tư về tuổi già.",
+          "<strong>Nhảy xen kẽ giữa quá khứ và hiện tại:</strong> Lá thư dần khép lại khoảng cách giữa thời điểm hồi tưởng và căn phòng viết thư tại Tibur."
+        ],
+        anchors: [
+          "Cách nỗi đau riêng âm thầm ảnh hưởng lên nhịp điều hành đế chế ở chặng sau.",
+          "Sự giằng co giữa lý tưởng khoan dung Hy Lạp và những niềm tin tôn giáo cứng rắn tại biên viễn."
+        ]
+      }
+    ]
+  },
+  {
+    id: "piranesi",
+    title: "Piranesi",
+    author: "Susanna Clarke",
+    year: 2020,
+    type: "fiction",
+    genres: ["Fantasy", "Văn học"],
+    cover: "assets/covers/piranesi.webp",
+    epub: "assets/epubs/piranesi.epub",
+    readTime: "~2 phút đọc",
+    spoilerBoundary: "~7% Kindle - Hai đề từ và 4 mục nhật ký đầu của Part One: Piranesi (tới hết mục \"My Journals\")",
+    updatedAt: "2026-12-25",
+    teaser: "Đại sảnh cẩm thạch mênh mông nơi mây lững lờ tầng trên, sóng biển vỗ chân tượng tầng dưới và một cuốn nhật ký dịu dàng.",
+    context: "Người đàn ông ghi nhật ký giữa Ngôi Nhà vô tận đầy tượng đá, chim biển và thủy triều. Giọng kể hiền hậu, rành mạch như một nhà tự nhiên học sống cô độc.",
+    glossary: [
+      {
+        term: "The House",
+        def: "Toàn bộ Thế Giới: mê cung đại sảnh, cầu thang đá và tượng cẩm thạch."
+      },
+      {
+        term: "Vestibules / Plinths",
+        ipa: "/ˈvɛstɪbjuːlz/ · /plɪnθs/",
+        def: "Tiền sảnh nối các khu lớn và bệ đá nâng đỡ hàng ngàn bức tượng cổ."
+      },
+      {
+        term: "The Tides (Table of Tides)",
+        def: "Thủy triều dâng rút ở tầng dưới, được đo đạc đều đặn để tránh sóng cuốn."
+      },
+      {
+        term: "Danh từ viết hoa",
+        def: "Người kể viết hoa các thực thể thiêng liêng: <strong>Statues</strong>, <strong>Tides</strong>, <strong>Birds</strong>, <strong>Clouds</strong>."
+      },
+      {
+        term: "The Year the Albatross Came...",
+        def: "Cách đặt tên năm theo sự kiện đáng nhớ trong Ngôi Nhà thay số năm thông thường."
+      },
+      {
+        term: "The Great and Secret Knowledge",
+        def: "Tri thức bí ẩn mà <strong>the Other</strong> tin rằng đang ẩn giấu trong Thế Giới này."
+      }
+    ],
+    cast: [
+      {
+        name: "Người kể chuyện (\"Piranesi\")",
+        ipa: "/ˌpɪrəˈneɪzi/",
+        role: "Chủ nhân nhật ký tỉ mỉ, sống nhờ cá và rong; tự gọi mình Beloved Child of the House."
+      },
+      {
+        name: "The Other",
+        role: "Người sống duy nhất khác; cao gầy, chỉnh tề, gặp người kể hai lần mỗi tuần để bàn khảo cứu."
+      },
+      {
+        name: "Mười ba Người Đã Khuất (The Dead)",
+        role: "Các bộ xương được chăm nom ở sảnh trống, như <strong>Biscuit-Box Man</strong> và <strong>People of the Alcove</strong>."
+      }
+    ],
+    watchouts: [
+      "<strong>Tránh tra mạng phần đề từ:</strong> Nếu gặp tên tác giả lạ ở trang đề từ cạnh <em>The Magician's Nephew</em> (<strong>C.S. Lewis</strong>), đừng tra Google trước khi đọc xong sách.",
+      "<strong>Cấu trúc nhật ký:</strong> Mỗi mục ngắn mở bằng tiêu đề mô tả và ngày tháng in hoa nhỏ; văn phong sáng, dễ đọc.",
+      "<strong>Đừng vẽ bản đồ:</strong> Các tên như <strong>Ninth Vestibule</strong> hay <strong>Third Northern Hall</strong> chỉ gợi quy mô mênh mông."
+    ],
+    anchors: [
+      "Sự đối lập giữa lòng mãn nguyện của người kể và vẻ bận rộn, thực dụng của <strong>the Other</strong>.",
+      "Sự đan xen giữa vài vật dụng đời thường giản dị với khung cảnh thuần đá, chim và sóng nước.",
+      "Nhịp bình yên qua điệp khúc về vẻ đẹp và sự nhân từ của Ngôi Nhà."
+    ],
+    checkpoints: [
+      {
+        id: "part-three",
+        label: "Part Three",
+        progress: "~34% Kindle",
+        spoilerBoundary: "~34% Kindle - Trang tiêu đề Part Three (sau lời cảnh báo của the Other cuối Part Two)",
+        gatePrompt: "Chỉ mở khóa khi bạn đã đọc hết Part Two (cảnh the Other cảnh báo về người thứ 16) và vừa chạm trang tiêu đề Part Three.",
+        recap: "Qua Part One và Part Two, người kể vẫn sống kỷ luật giữa thủy triều và các bức tượng. Thế nhưng thái độ của <strong>the Other</strong> bỗng căng thẳng khi nhắc đến khả năng một người mới xuất hiện và dặn người kể tuyệt đối phải lánh mặt.",
+        glossary: [
+          {
+            term: "The Index",
+            def: "Cuốn sổ mục lục riêng do người kể lập để tra chéo toàn bộ nhật ký cũ theo chủ đề và tên gọi."
+          },
+          {
+            term: "Sixteenth Person (16)",
+            def: "Nhân vật bí ẩn mới có thể bước vào Ngôi Nhà mà <strong>the Other</strong> cảnh báo dữ dội cuối Part Two."
+          },
+          {
+            term: "Drowned Halls",
+            def: "Khu đại sảnh ngập nước biển thường xuyên, nguồn cá và rong biển chính từ các luồng triều nhưng cũng rất dễ nguy hiểm."
+          }
+        ],
+        cast: [
+          {
+            name: "The Prophet",
+            role: "Ông lão lạ mặt xuất hiện bất ngờ trong đại sảnh ở đầu Part Three, am hiểu sâu về Ngôi Nhà."
+          },
+          {
+            name: "The Other (chặng này)",
+            role: "Vẫn giữ vẻ lịch thiệp nhưng ngày càng nôn nóng và kiểm soát chặt chẽ hơn trong các buổi gặp."
+          }
+        ],
+        watchouts: [
+          "<strong>Cấu trúc tham chiếu:</strong> Người kể thường tra chéo các sổ tay cũ qua <strong>the Index</strong> khi ghi chép nhật ký mới; cứ theo dõi mạch tự sự tự nhiên.",
+          "<strong>Chuyển nhịp ngầm:</strong> Khung cảnh vẫn tĩnh lặng và giàu chất thơ, nhưng nhịp quan sát của người kể trở nên cẩn trọng hơn."
+        ],
+        anchors: [
+          "Cách người kể quan sát và ghi chép các hiện tượng mới bằng thái độ bình tĩnh của một nhà khoa học.",
+          "Sự khác biệt trong cách các nhân vật nhìn nhận và gọi tên cùng một bức tượng."
+        ]
+      },
+      {
+        id: "part-five",
+        label: "Part Five",
+        progress: "~62% Kindle",
+        spoilerBoundary: "~62% Kindle - Trang tiêu đề Part Five (sau khi đọc các sổ tay cũ và ghép mảnh giấy tổ chim ở Part Four)",
+        gatePrompt: "Chỉ mở khóa khi bạn đã đọc xong Part Four (ghép giấy rách từ tổ hải âu và trao đổi lời nhắn bằng phấn với 16) và vừa mở trang tiêu đề Part Five.",
+        recap: "Sau khi đối chiếu sổ tay qua <strong>the Index</strong>, ghép những mảnh giấy rách ở <strong>Eighty-Eighth Western Hall</strong> và trao đổi lời nhắn bằng phấn với <strong>16</strong>, người kể đã lần ra những mảnh sự thật về quá khứ lẫn cuộc giao hội thủy triều lớn sắp tới.",
+        glossary: [
+          {
+            term: "Distributary World",
+            deferred: true,
+            def: "Khái niệm giải thích bản chất Ngôi Nhà và mối liên hệ với thế giới khác; nghĩa đầy đủ lộ rõ ngay đầu Part Five."
+          },
+          {
+            term: "Conjunction of Tides",
+            def: "Hiện tượng nhiều luồng triều hiếm gặp cùng dồn vào các tiền sảnh thấp một lúc."
+          },
+          {
+            term: "The Other World",
+            def: "Cách các ghi chép cũ nhắc đến thế giới bên ngoài Ngôi Nhà, đối lập với không gian đại sảnh hiện tại."
+          }
+        ],
+        cast: [
+          {
+            name: "16",
+            role: "Người thứ 16 trao đổi lời nhắn bằng phấn trong Part Four, gắn liền với cảnh báo về quá khứ và con nước."
+          },
+          {
+            name: "Laurence Arne-Sayles",
+            ipa: "/ˈlɒrəns ɑːrn ˈseɪlz/",
+            role: "Học giả lập dị từng được trích trong đề từ đầu sách, người khởi xướng các lý thuyết và nghi thức liên quan tới Ngôi Nhà."
+          }
+        ],
+        watchouts: [
+          "<strong>Nhịp tăng tốc mạnh:</strong> Từ Part Five trở đi, sách rời hẳn nhịp tản mạn ban đầu để bước vào cao trào gấp gáp.",
+          "<strong>Góc nhìn nhất quán:</strong> Dù dữ kiện thay đổi chóng mặt, hãy để ý người kể vẫn giữ giọng văn ấm áp và trắc ẩn."
+        ],
+        anchors: [
+          "Cách người kể dung hòa giữa sự thật phũ phàng trong sổ tay và lòng yêu mến dành cho Ngôi Nhà.",
+          "Ý nghĩa của việc giữ tên gọi và trí nhớ giữa một không gian luôn thay đổi theo con nước."
+        ]
+      }
+    ]
   }
 ];

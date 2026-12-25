@@ -3,7 +3,7 @@
 Trang web tĩnh (vanilla HTML/CSS/JS, không cần bundler) lưu trữ các bản định hướng **2 phút, không spoil** trước khi đọc sách tiếng Anh trên Kindle hoặc sách giấy.
 
 - **Live URL:** https://blackcatyfu-ops.github.io/pre-read-briefing/
-- **Kệ hiện tại:** *Klara and the Sun* (Kazuo Ishiguro), *Dune* (Frank Herbert), *Dune Messiah* (Frank Herbert, `Dune Chronicles #2`)
+- **Kệ hiện tại:** *Klara and the Sun* (Kazuo Ishiguro), *Dune* (Frank Herbert), *Dune Messiah* (Frank Herbert, `Dune Chronicles #2`), *Memoirs of Hadrian* (Marguerite Yourcenar), *Piranesi* (Susanna Clarke)
 - **Tính năng v3:**
   - **Ranh giới % Kindle + cảnh mốc** và nhãn `Giải thích ngay trong cảnh` cho thuật ngữ tác giả cố ý giữ lại để giải thích trong cảnh.
   - **Phiên âm IPA** (`/əˈtreɪdiːz/`) tự host offline (`Noto Sans IPA`), không phụ thuộc Google Fonts.

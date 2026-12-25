@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memoirs of Hadrian - Bản E-ink / In PDF | Pre-read Briefing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23201a13'/%3E%3Cpath d='M16 14h22c7 0 12 5 12 12v24H28c-6 0-12-4-12-10V14z' fill='%23f6f0e4'/%3E%3Cpath d='M25 14v30' stroke='%239a681c' stroke-width='3'/%3E%3Ccircle cx='39' cy='28' r='4' fill='%239a681c'/%3E%3C/svg%3E">
+  <meta name="description" content="Bản định hướng tĩnh 2 phút, không spoil cho Memoirs of Hadrian (Marguerite Yourcenar), tối ưu cho trình duyệt Kindle E-ink và in PDF.">
+  <style>
+    /* High-contrast, zero-JS stylesheet hardened for Kindle E-ink WebKit & Print */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      color: #111111;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.65;
+      padding: 18px 16px 40px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    a { color: #111111; text-decoration: underline; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #111111;
+      font-family: sans-serif;
+      font-size: 13px;
+    }
+    .nav-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .print-btn {
+      font-family: sans-serif;
+      font-size: 13px;
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #111111;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .kicker {
+      font-family: sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #333333;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 28px; line-height: 1.2; margin-bottom: 4px; }
+    .author { font-size: 16px; color: #333333; margin-bottom: 10px; }
+    .boundary {
+      border: 1px solid #111111;
+      background: #f4f4f4;
+      padding: 8px 12px;
+      font-family: sans-serif;
+      font-size: 13px;
+      margin: 10px 0 18px;
+    }
+    .series-box {
+      border-left: 4px solid #111111;
+      background: #f7f7f7;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+    .series-label {
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .block {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #999999;
+    }
+    h2 {
+      font-family: sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+    .entries .entry {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dotted #bbbbbb;
+    }
+    .entries .entry:last-child { border-bottom: 0; }
+    dt { font-size: 16px; margin-bottom: 2px; }
+    dd { font-size: 15.5px; color: #222222; }
+    .ipa {
+      display: inline-block;
+      margin-left: 6px;
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #444444;
+    }
+    .ipa-inline { font-family: sans-serif; font-size: 13px; color: #444444; }
+    .deferred {
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #111111;
+    }
+    .also-mentioned {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-left: 3px solid #666666;
+      background: #f6f6f6;
+      font-size: 14.5px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code.term-ref { font-family: monospace; font-size: 0.9em; background: #eeeeee; padding: 0 3px; }
+    .checkpoints-wrap {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 2px solid #111111;
+    }
+    .eink-gate {
+      border: 1px solid #111111;
+      margin-top: 12px;
+      background: #ffffff;
+    }
+    .eink-gate summary {
+      padding: 10px 12px;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #f2f2f2;
+    }
+    .eink-gate-body { padding: 12px 14px 16px; }
+    .gate-note { font-family: sans-serif; font-size: 13px; color: #333333; margin-bottom: 8px; }
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid #111111;
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #333333;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media print {
+      .nav, .print-btn, .eink-gate:not([open]) { display: none; }
+      body { padding: 0; font-size: 11pt; }
+      .block { page-break-inside: avoid; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Điều hướng bản E-ink">
+    <a href="../#book/memoirs-of-hadrian">← Bản đầy đủ (tương tác)</a>
+    <div class="nav-actions">
+      <a href="../assets/epubs/memoirs-of-hadrian.epub" download>Tải EPUB (Kindle)</a>
+      <button type="button" class="print-btn" onclick="window.print()">In / Lưu PDF</button>
+    </div>
+  </nav>
+
+  <header>
+    <p class="kicker">Văn học · Lịch sử · 1951 · Bản E-ink tĩnh</p>
+    <h1>Memoirs of Hadrian</h1>
+    <p class="author">Marguerite Yourcenar · ~2 phút đọc</p>
+    <p class="boundary"><strong>Ranh giới không spoil:</strong> ~7% Kindle - Animula Vagula Blandula (bức thư gửi &quot;My dear Mark&quot; từ buổi khám của y sĩ Hermogenes tại Villa)</p>
+  </header>
+
+  <main>
+    
+
+<section class="block">
+  <h2>01. Bối cảnh &amp; Tông truyện</h2>
+  <p>Hoàng đế La Mã 60 tuổi mang bệnh viết thư hồi tưởng dài cho cháu nuôi 17 tuổi. Bản tiếng Anh chuẩn của Grace Frick và Yourcenar giữ giọng văn điềm tĩnh, sang trọng và thấm đẫm tự vấn.</p>
+</section>
+
+<section class="block">
+  <h2>02. Từ điển thế giới &amp; Ngôn ngữ đặc thù (No-Spoiler Glossary)</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Animula Vagula Blandula</strong><span class="ipa">/əˈnɪmjʊlə ˈvæɡjʊlə ˈblændjʊlə/</span></dt><dd>Dòng đầu bài thơ Latin của Hadrian ("Hồn nhỏ lang thang, dịu dàng"), đặt tên cho khúc dạo đầu về thân xác và tuổi già.</dd></div>
+<div class="entry"><dt><strong>The Villa (Tibur)</strong><span class="ipa">/ˈtaɪbər/</span></dt><dd>Dinh thự nghỉ dưỡng rộng lớn ở ngoại ô Rome (Tivoli ngày nay), nơi Hoàng đế tĩnh dưỡng và viết thư.</dd></div>
+<div class="entry"><dt><strong>Dropsical heart (dropsy)</strong></dt><dd>Chứng phù thũng suy tim gây hụt hơi, được Hadrian nhìn nhận thẳng thắn ngay mở đầu mà không né tránh.</dd></div>
+<div class="entry"><dt><strong>Trajan</strong><span class="ipa">/ˈtreɪdʒən/</span></dt><dd>Hoàng đế tiền nhiệm được nhắc thoáng qua trong ký ức săn bắn; chuyện nối ngôi được kể kỹ ở chặng sau.</dd></div>
+<div class="entry"><dt><strong>Tunic / Cloak &amp; Roman ceremonies</strong></dt><dd>Trang phục thường nhật đối lập lễ nghi triều chính dài hơi mà Hoàng đế phải gượng sức dự ở tuổi sáu mươi.</dd></div>
+  </dl>
+</section>
+
+<section class="block">
+  <h2>03. Dàn nhân vật mở màn</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Hadrian (Publius Aelius Hadrianus)</strong><span class="ipa">/ˈheɪdriən/</span></dt><dd>Người kể xưng "I", Hoàng đế La Mã 60 tuổi uyên bác, tự quan sát bệnh tật bằng cái nhìn tỉnh táo.</dd></div>
+<div class="entry"><dt><strong>&quot;My dear Mark&quot; (Marcus Aurelius)</strong><span class="ipa">/ˈmɑːrkəs ɔːˈriːliəs/</span></dt><dd>Chàng trai 17 tuổi nhận bức thư, cháu nuôi kiêm người kế vị tương lai.</dd></div>
+<div class="entry"><dt><strong>Hermogenes</strong><span class="ipa">/hɜːrˈmɒdʒəniːz/</span></dt><dd>Ngự y vừa trở về từ châu Á, cố lựa lời xoa dịu nhưng không qua mắt được Hoàng đế.</dd></div>
+  </dl>
+  <p class="also-mentioned"><strong>Cũng xuất hiện ở mở màn:</strong> <strong>Celer</strong> <span class="ipa-inline">/ˈsɛlər/</span> (sĩ quan phụ tá thân cận) · <strong>Chabrias</strong> <span class="ipa-inline">/ˈkeɪbriəs/</span> (bạn học triết già tận tụy)</p>
+</section>
+
+<section class="block">
+  <h2>04. Cách đọc để không bị khựng (Style &amp; Pacing Watchouts)</h2>
+  <ul>
+    <li><strong>6 phần mang tựa Latin:</strong> Sách không đánh số chương và hầu như không có hội thoại trực tiếp; tên phần trích từ thơ, sử liệu và khẩu hiệu đồng xu La Mã.</li>
+<li><strong>Mở màn phi tuyến tính:</strong> <em>Animula Vagula Blandula</em> suy tưởng tự do qua ăn uống, giấc ngủ, cưỡi ngựa, tình yêu; tới <em>Varius Multiplex Multiformis</em> truyện mới quay về kể tiểu sử từ tuổi thơ.</li>
+<li><strong>Câu văn dài kiểu cổ điển:</strong> Nhiều mệnh đề cân xứng; cứ đọc chậm theo nhịp dấu chấm phẩy thay vì vội.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>05. Điểm neo chú ý (What to Watch For)</h2>
+  <ul>
+    <li>Cách Hadrian nói về cơ thể suy yếu như người bạn đồng hành cũ, điềm đạm và không bi lụy.</li>
+<li>Sự song hành giữa kỷ luật khắc kỷ và niềm yêu thích nghệ thuật, trải nghiệm giác quan.</li>
+<li>Cách một bậc đế vương tháo bỏ lớp mặt nạ nghi lễ khi đối thoại với người trẻ tuổi.</li>
+  </ul>
+</section>
+    <section class="checkpoints-wrap"><h2>Các mốc đọc tiếp (đang thu gọn để tránh spoil)</h2><p class="gate-note">Chỉ bấm mở từng mốc khi bạn đã đọc tới đúng phần đó trên Kindle.</p>
+      <details class="eink-gate">
+        <summary>Mốc đọc tiếp: Tellus Stabilita (~34% Kindle) - Chỉ mở khi đã đọc tới mốc này</summary>
+        <div class="eink-gate-body">
+          <p class="boundary"><strong>Ranh giới không spoil:</strong> ~34% Kindle - Trang tiêu đề Tellus Stabilita (sau khi Hoàng đế Trajan băng hà)</p>
+          <p class="gate-note">Chỉ mở khóa khi bạn đã đọc hết Varius Multiplex Multiformis (giai đoạn tuổi trẻ và thời Trajan) và vừa chạm tiêu đề Tellus Stabilita.</p>
+          
+
+<section class="block">
+  <h2>01. Tóm tắt quay lại mạch đọc (Re-entry Recap)</h2>
+  <p><em>Varius Multiplex Multiformis</em> đưa người đọc qua tuổi thơ tại <strong>Italica</strong>, những năm chinh chiến dọc sông Rhine và Danube, các cuộc chiến Dacia và Parthia, cùng sự hậu thuẫn kín đáo giúp Hadrian kế vị sau khi <strong>Trajan</strong> qua đời.</p>
+</section>
+
+<section class="block">
+  <h2>02. Từ điển thế giới &amp; Ngôn ngữ đặc thù (No-Spoiler Glossary)</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Tellus Stabilita</strong><span class="ipa">/ˈtɛləs stəˈbɪlɪtə/</span></dt><dd>Khẩu hiệu "Trái đất vững yên" in trên tiền xu thời Hadrian, đánh dấu chặng củng cố biên giới thay vì mở rộng.</dd></div>
+<div class="entry"><dt><strong>Princeps / Imperator</strong><span class="ipa">/ˈprɪnsɛps/ · /ˌɪmpəˈrɑːtər/</span></dt><dd>Hai danh xưng chỉ quyền lực dân sự và quân sự tối cao của Hoàng đế La Mã.</dd></div>
+<div class="entry"><dt><strong>Hellenism</strong></dt><dd>Niềm say mê văn hóa, triết học và kiến trúc Hy Lạp xuyên suốt thời kỳ trị vì.</dd></div>
+<div class="entry"><dt><strong>Britannia / Provinces</strong></dt><dd>Các tỉnh biên viễn xa xôi mà Hadrian tự mình kinh lý thay vì chỉ ngồi tại Rome.</dd></div>
+  </dl>
+</section>
+
+<section class="block">
+  <h2>03. Dàn nhân vật mở màn</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Plotina</strong><span class="ipa">/ploʊˈtaɪnə/</span></dt><dd>Hoàng hậu góa của Trajan, trí tuệ và trung hậu, người ủng hộ bền bỉ nhất của Hadrian.</dd></div>
+<div class="entry"><dt><strong>Sabina</strong><span class="ipa">/səˈbaɪnə/</span></dt><dd>Hoàng hậu của Hadrian, cuộc hôn nhân chính trị lạnh nhạt giữa hai cá tính xa cách.</dd></div>
+<div class="entry"><dt><strong>Attianus</strong><span class="ipa">/ˌætiˈeɪnəs/</span></dt><dd>Người giám hộ cũ của Hadrian, nay giữ chức chỉ huy cấm vệ quân có ảnh hưởng lớn trong triều đình mới.</dd></div>
+  </dl>
+  
+</section>
+
+<section class="block">
+  <h2>04. Cách đọc để không bị khựng (Style &amp; Pacing Watchouts)</h2>
+  <ul>
+    <li><strong>Chuyển trục từ chiến tranh sang cai trị:</strong> Nhịp kể chuyển từ hồi ức trận mạc sang quản trị đế chế, luật pháp và những chuyến đi dài.</li>
+<li><strong>Tên địa danh cổ:</strong> Không cần tra bản đồ từng tỉnh lẻ; cứ bám theo mạch tư tưởng giữ hòa bình của Hoàng đế.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>05. Điểm neo chú ý (What to Watch For)</h2>
+  <ul>
+    <li>Khoảng cách giữa tham vọng bành trướng của Trajan và quan niệm ổn định trật tự của Hadrian.</li>
+<li>Cảm giác cô độc đi kèm quyền lực tối cao trong chính hôn nhân và triều đình.</li>
+  </ul>
+</section>
+        </div>
+      </details>
+
+      <details class="eink-gate">
+        <summary>Mốc đọc tiếp: Disciplina Augusta (~73% Kindle) - Chỉ mở khi đã đọc tới mốc này</summary>
+        <div class="eink-gate-body">
+          <p class="boundary"><strong>Ranh giới không spoil:</strong> ~73% Kindle - Trang tiêu đề Disciplina Augusta (sau khi khép lại Saeculum Aureum trên sông Nile)</p>
+          <p class="gate-note">Chỉ mở khóa khi bạn đã đọc xong Saeculum Aureum và vừa tới trang tiêu đề Disciplina Augusta.</p>
+          
+
+<section class="block">
+  <h2>01. Tóm tắt quay lại mạch đọc (Re-entry Recap)</h2>
+  <p>Sau thời kỳ thịnh trị, công cuộc hồi sinh nghệ thuật Hy Lạp và những chuyến vi hành êm đềm, Hadrian gắn bó sâu sắc với chàng trai trẻ <strong>Antinous</strong> (<code>/ænˈtɪnoʊəs/</code>) xứ Bithynia cho tới biến cố mất mát lớn trên sông Nile cuối <em>Saeculum Aureum</em>.</p>
+</section>
+
+<section class="block">
+  <h2>02. Từ điển thế giới &amp; Ngôn ngữ đặc thù (No-Spoiler Glossary)</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Disciplina Augusta</strong><span class="ipa">/ˌdɪsɪˈpliːnə ɔːˈɡʌstə/</span></dt><dd>Dòng chữ "Kỷ luật Hoàng gia" trên đồng xu La Mã, gọi tên tinh thần tiết chế và bền chí giữa biến động.</dd></div>
+<div class="entry"><dt><strong>Aelia Capitolina / Judaea</strong><span class="ipa">/ˈiːliə ˌkæpɪtəˈlaɪnə/ · /dʒuːˈdiːə/</span></dt><dd>Thành phố La Mã dự định dựng trên đất Jerusalem cũ và tỉnh miền đông đầy căng thẳng tôn giáo.</dd></div>
+<div class="entry"><dt><strong>Adoption &amp; Succession</strong></dt><dd>Truyền thống Hoàng đế La Mã chọn người kế vị qua nhận con nuôi thay vì cha truyền con nối.</dd></div>
+  </dl>
+</section>
+
+<section class="block">
+  <h2>03. Dàn nhân vật mở màn</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Arrian</strong><span class="ipa">/ˈæriən/</span></dt><dd>Học giả kiêm tổng đốc đáng tin cậy phụ trách vùng Biển Đen, giữ thư từ đều đặn với Hadrian.</dd></div>
+<div class="entry"><dt><strong>Lucius Ceionius</strong><span class="ipa">/ˈluːʃəs siːˈoʊniəs/</span></dt><dd>Quý tộc trẻ hào hoa, tâm giao cũ được Hadrian cân nhắc đặt niềm tin.</dd></div>
+<div class="entry"><dt><strong>Phlegon</strong><span class="ipa">/ˈflɛɡɒn/</span></dt><dd>Người thư ký thân tín lâu năm ghi chép thư từ và công việc hành chính bên cạnh Hoàng đế.</dd></div>
+  </dl>
+  
+</section>
+
+<section class="block">
+  <h2>04. Cách đọc để không bị khựng (Style &amp; Pacing Watchouts)</h2>
+  <ul>
+    <li><strong>Sắc thái trầm lắng hẳn:</strong> Sau chất thơ và ánh sáng của <em>Saeculum Aureum</em>, giọng văn trở nên khô ráo, khắc nghiệt và nặng suy tư về tuổi già.</li>
+<li><strong>Nhảy xen kẽ giữa quá khứ và hiện tại:</strong> Lá thư dần khép lại khoảng cách giữa thời điểm hồi tưởng và căn phòng viết thư tại Tibur.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>05. Điểm neo chú ý (What to Watch For)</h2>
+  <ul>
+    <li>Cách nỗi đau riêng âm thầm ảnh hưởng lên nhịp điều hành đế chế ở chặng sau.</li>
+<li>Sự giằng co giữa lý tưởng khoan dung Hy Lạp và những niềm tin tôn giáo cứng rắn tại biên viễn.</li>
+  </ul>
+</section>
+        </div>
+      </details></section>
+  </main>
+
+  <footer>
+    <span>Cập nhật: 2026-12-25</span>
+    <a href="https://github.com/blackcatyfu-ops/pre-read-briefing/issues/new?labels=glossary-feedback&title=%5BGlossary%5D%20Memoirs%20of%20Hadrian%20(B%E1%BA%A3n%20E-ink)%20-%20&body=T%C3%AAn%20s%C3%A1ch%20%26%20m%E1%BB%91c%20hi%E1%BB%87n%20t%E1%BA%A1i%3A%20Memoirs%20of%20Hadrian%20-%20M%E1%BB%9F%20m%C3%A0n%0ARanh%20gi%E1%BB%9Bi%20%C4%91ang%20xem%3A%20~7%25%20Kindle%20-%20Animula%20Vagula%20Blandula%20(b%E1%BB%A9c%20th%C6%B0%20g%E1%BB%ADi%20%22My%20dear%20Mark%22%20t%E1%BB%AB%20bu%E1%BB%95i%20kh%C3%A1m%20c%E1%BB%A7a%20y%20s%C4%A9%20Hermogenes%20t%E1%BA%A1i%20Villa)%0AT%E1%BB%AB%20v%E1%BB%B1ng%20%2F%20nh%C3%A2n%20v%E1%BA%ADt%20b%E1%BB%8B%20kh%E1%BB%B1ng%3A%20%0AV%E1%BB%8B%20tr%C3%AD%20tr%C3%AAn%20Kindle%20(%25)%3A%20%0ANg%E1%BB%AF%20c%E1%BA%A3nh%20ng%E1%BA%AFn%20(tr%C3%A1nh%20spoil)%3A%20">Bị khựng ở từ nào? Báo bổ sung</a>
+  </footer>
+</body>
+</html>
