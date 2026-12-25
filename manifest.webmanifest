@@ -1,0 +1,17 @@
+{
+  "name": "Kệ Sách Pre-read Briefing",
+  "short_name": "Pre-read",
+  "description": "Ghi chú định hướng 2 phút, không spoil trước khi mở sách tiếng Anh trên Kindle hoặc sách giấy.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f0e4",
+  "theme_color": "#f6f0e4",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23201a13'/%3E%3Cpath d='M52 44h62c18 0 30 12 30 30v74H82c-16 0-30-10-30-26V44z' fill='%23f6f0e4'/%3E%3Cpath d='M74 44v92' stroke='%239a681c' stroke-width='8'/%3E%3Ccircle cx='120' cy='82' r='10' fill='%239a681c'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

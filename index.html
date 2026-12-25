@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="parchment">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f0e4" id="meta-theme-color">
+  <title>Kệ Sách Pre-read Briefing | Định Hướng 2 Phút Không Spoil</title>
+  <meta name="description" content="Kệ sách Pre-read Briefing cho độc giả đọc sách tiếng Anh trên Kindle hoặc sách giấy: từ điển không spoil, dàn nhân vật mở màn, lưu ý nhịp đọc và điểm neo trong 2 phút.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blackcatyfu-ops.github.io/pre-read-briefing/">
+  <meta property="og:site_name" content="Kệ Sách Pre-read Briefing">
+  <meta property="og:title" content="Kệ Sách Pre-read Briefing | Định Hướng 2 Phút Không Spoil">
+  <meta property="og:description" content="Từ điển thế giới, nhân vật mở màn và cách đọc không bị khựng trước khi mở sách tiếng Anh trên Kindle.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kệ Sách Pre-read Briefing">
+  <meta name="twitter:description" content="Định hướng 2 phút, không spoil trước khi đọc sách tiếng Anh trên Kindle hoặc sách giấy.">
+  <link rel="canonical" href="https://blackcatyfu-ops.github.io/pre-read-briefing/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23201a13'/%3E%3Cpath d='M16 14h22c7 0 12 5 12 12v24H28c-6 0-12-4-12-10V14z' fill='%23f6f0e4'/%3E%3Cpath d='M25 14v30' stroke='%239a681c' stroke-width='3'/%3E%3Ccircle cx='39' cy='28' r='4' fill='%239a681c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#shelf" class="brand" id="brand-home-link" aria-label="Quay về Kệ Sách Pre-read Briefing">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4.5 4.25h10.25a3.75 3.75 0 0 1 3.75 3.75v11.75H8.25A3.75 3.75 0 0 1 4.5 16V4.25Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8.5 4.25v12.5" stroke="currentColor" stroke-width="1.3" opacity="0.65"/>
+          <circle cx="14" cy="9.75" r="1.75" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">Pre-read Briefing</span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="font-controls" role="group" aria-label="Điều chỉnh cỡ chữ">
+          <button type="button" class="icon-btn" id="font-dec-btn" title="Giảm cỡ chữ" aria-label="Giảm cỡ chữ">A-</button>
+          <button type="button" class="icon-btn" id="font-inc-btn" title="Tăng cỡ chữ" aria-label="Tăng cỡ chữ">A+</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle-btn" aria-label="Chuyển giao diện Giấy hoặc Đêm">
+          <span id="theme-toggle-label">Đêm</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap" id="main-content">
+    <section class="search-dock" aria-label="Tìm sách và thuật ngữ Kindle">
+      <div class="search-field">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+          <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          id="global-search-input"
+          class="search-input"
+          placeholder="Tìm tên sách, tác giả, hoặc từ vựng Kindle (vd: Cootings, Gom Jabbar)..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Tìm kiếm sách và thuật ngữ"
+        >
+        <kbd class="search-kbd" id="search-kbd-hint" aria-hidden="true">/</kbd>
+        <button type="button" class="search-clear" id="search-clear-btn" aria-label="Xóa tìm kiếm" hidden>×</button>
+      </div>
+
+      <div class="quick-matches" id="quick-matches" role="region" aria-live="polite" aria-label="Kết quả thuật ngữ nhanh" hidden></div>
+    </section>
+
+    <!-- SHELF VIEW -->
+    <section class="view" id="shelf-view" aria-label="Danh sách kệ sách">
+      <div class="shelf-hero">
+        <p class="shelf-kicker">Ghi chú đọc sách tiếng Anh</p>
+        <h1 class="shelf-title">Kệ Sách Pre-read Briefing</h1>
+        <p class="shelf-subtitle">
+          Bản định hướng 2 phút, tuyệt đối không spoil trước khi mở Kindle hoặc sách giấy. Nắm nhanh bối cảnh, từ vựng dễ vấp và dàn nhân vật mở màn để đọc liền mạch ngay từ trang đầu.
+        </p>
+
+        <div class="shelf-toolbar">
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="Lọc theo thể loại"></div>
+          <p class="shelf-count" id="shelf-count" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="books-grid" id="books-grid"></div>
+
+      <div class="empty-state" id="shelf-empty-state" hidden>
+        <p class="empty-title">Không tìm thấy cuốn sách phù hợp.</p>
+        <p class="empty-note">Thử xóa bộ lọc hoặc tìm bằng một từ khóa tiếng Anh xuất hiện ở đầu sách.</p>
+        <button type="button" class="text-btn" id="reset-filters-btn">Hiện lại toàn bộ kệ sách</button>
+      </div>
+    </section>
+
+    <!-- READER VIEW -->
+    <article class="view reader-view" id="reader-view" aria-label="Nội dung bản brief" hidden>
+      <nav class="reader-nav" aria-label="Điều hướng kệ sách">
+        <button type="button" class="back-btn" id="back-to-shelf-btn">
+          <span aria-hidden="true">←</span>
+          <span>Kệ sách</span>
+        </button>
+
+        <div class="reader-nav-right">
+          <div class="book-switcher" id="book-switcher" aria-label="Chuyển nhanh giữa các cuốn sách"></div>
+          <button type="button" class="copy-btn" id="copy-link-btn" aria-label="Sao chép liên kết bản brief">Sao chép link</button>
+        </div>
+      </nav>
+
+      <div class="reader-header" id="reader-header"></div>
+
+      <nav class="section-jumps" id="section-jumps" aria-label="Đi tới từng mục trong bản brief">
+        <a href="#sec-01" class="jump-link" data-section="sec-01">01 Bối cảnh</a>
+        <a href="#sec-02" class="jump-link" data-section="sec-02">02 Từ điển</a>
+        <a href="#sec-03" class="jump-link" data-section="sec-03">03 Nhân vật</a>
+        <a href="#sec-04" class="jump-link" data-section="sec-04">04 Cách đọc</a>
+        <a href="#sec-05" class="jump-link" data-section="sec-05">05 Điểm neo</a>
+      </nav>
+
+      <div class="brief-sheet" id="brief-sheet"></div>
+
+      <footer class="reader-footer" id="reader-footer"></footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Chỉ giữ thông tin mở màn đã xác minh. Không tiết lộ tình tiết giữa hoặc cuối sách.</p>
+      <p class="footer-meta">Tối ưu cho Kindle &amp; đọc trên điện thoại · <a href="https://github.com/blackcatyfu-ops/pre-read-briefing" target="_blank" rel="noopener noreferrer">GitHub Repo</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/books.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
