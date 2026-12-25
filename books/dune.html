@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dune - Bản E-ink / In PDF | Pre-read Briefing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23201a13'/%3E%3Cpath d='M16 14h22c7 0 12 5 12 12v24H28c-6 0-12-4-12-10V14z' fill='%23f6f0e4'/%3E%3Cpath d='M25 14v30' stroke='%239a681c' stroke-width='3'/%3E%3Ccircle cx='39' cy='28' r='4' fill='%239a681c'/%3E%3C/svg%3E">
+  <meta name="description" content="Bản định hướng tĩnh 2 phút, không spoil cho Dune (Frank Herbert), tối ưu cho trình duyệt Kindle E-ink và in PDF.">
+  <style>
+    /* High-contrast, zero-JS stylesheet hardened for Kindle E-ink WebKit & Print */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      color: #111111;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.65;
+      padding: 18px 16px 40px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    a { color: #111111; text-decoration: underline; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #111111;
+      font-family: sans-serif;
+      font-size: 13px;
+    }
+    .nav-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .print-btn {
+      font-family: sans-serif;
+      font-size: 13px;
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #111111;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .kicker {
+      font-family: sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #333333;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 28px; line-height: 1.2; margin-bottom: 4px; }
+    .author { font-size: 16px; color: #333333; margin-bottom: 10px; }
+    .boundary {
+      border: 1px solid #111111;
+      background: #f4f4f4;
+      padding: 8px 12px;
+      font-family: sans-serif;
+      font-size: 13px;
+      margin: 10px 0 18px;
+    }
+    .series-box {
+      border-left: 4px solid #111111;
+      background: #f7f7f7;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+    .series-label {
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .block {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #999999;
+    }
+    h2 {
+      font-family: sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+    .entries .entry {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dotted #bbbbbb;
+    }
+    .entries .entry:last-child { border-bottom: 0; }
+    dt { font-size: 16px; margin-bottom: 2px; }
+    dd { font-size: 15.5px; color: #222222; }
+    .ipa {
+      display: inline-block;
+      margin-left: 6px;
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #444444;
+    }
+    .ipa-inline { font-family: sans-serif; font-size: 13px; color: #444444; }
+    .deferred {
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #111111;
+    }
+    .also-mentioned {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-left: 3px solid #666666;
+      background: #f6f6f6;
+      font-size: 14.5px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code.term-ref { font-family: monospace; font-size: 0.9em; background: #eeeeee; padding: 0 3px; }
+    .checkpoints-wrap {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 2px solid #111111;
+    }
+    .eink-gate {
+      border: 1px solid #111111;
+      margin-top: 12px;
+      background: #ffffff;
+    }
+    .eink-gate summary {
+      padding: 10px 12px;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #f2f2f2;
+    }
+    .eink-gate-body { padding: 12px 14px 16px; }
+    .gate-note { font-family: sans-serif; font-size: 13px; color: #333333; margin-bottom: 8px; }
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid #111111;
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #333333;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media print {
+      .nav, .print-btn, .eink-gate:not([open]) { display: none; }
+      body { padding: 0; font-size: 11pt; }
+      .block { page-break-inside: avoid; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Điều hướng bản E-ink">
+    <a href="../#book/dune">← Bản đầy đủ (tương tác)</a>
+    <div class="nav-actions">
+      <a href="../assets/epubs/dune.epub" download>Tải EPUB (Kindle)</a>
+      <button type="button" class="print-btn" onclick="window.print()">In / Lưu PDF</button>
+    </div>
+  </nav>
+
+  <header>
+    <p class="kicker">Sci-Fi · 1965 · Bản E-ink tĩnh</p>
+    <h1>Dune</h1>
+    <p class="author">Frank Herbert · ~2 phút đọc</p>
+    <p class="boundary"><strong>Ranh giới không spoil:</strong> ~5% Kindle - Đầu Book One: Dune (2 đoạn đầu mở bằng epigraph của Irulan tại Caladan và Giedi Prime, trước chuyến bay sang Arrakis)</p>
+  </header>
+
+  <main>
+    
+
+<section class="block">
+  <h2>01. Bối cảnh &amp; Tông truyện</h2>
+  <p>Thế giới phong kiến tương lai xa: nhà <strong>Atreides</strong> rời hành tinh biển <strong>Caladan</strong> tiếp quản sa mạc <strong>Arrakis</strong>. Nhịp mở màn trang trọng, đầy nghi kỵ chính trị.</p>
+</section>
+
+<section class="block">
+  <h2>02. Từ điển thế giới &amp; Ngôn ngữ đặc thù (No-Spoiler Glossary)</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Arrakis (Dune) / Caladan</strong><span class="ipa">/əˈrækɪs/ · /ˈkælədæn/</span></dt><dd>Hành tinh cát đối lập quê nhà nước mưa của nhà Atreides.</dd></div>
+<div class="entry"><dt><strong>Melange (the spice)</strong><span class="ipa">/meɪˈlɑːnʒ/</span></dt><dd>Hương dược chỉ có tại Arrakis, lõi kinh tế đế chế.</dd></div>
+<div class="entry"><dt><strong>Bene Gesserit</strong><span class="ipa">/ˈbɛni ˈdʒɛzərɪt/</span></dt><dd>Hội nữ tu luyện tâm trí và ảnh hưởng chính trị hậu trường.</dd></div>
+<div class="entry"><dt><strong>Gom Jabbar</strong><span class="ipa">/ˌɡɒm dʒəˈbɑːr/</span></dt><dd><span class="deferred">[Giải thích ngay trong cảnh]</span> Cảnh sát hạch mở màn tự hỏi và giải thích ngay sau vài đoạn.</dd></div>
+<div class="entry"><dt><strong>Kwisatz Haderach</strong><span class="ipa">/ˈkwɪzæts ˈhɑːdərɑːk/</span></dt><dd><span class="deferred">[Giải thích ngay trong cảnh]</span> Nhân vật tự đặt câu hỏi và giải đáp dần trong đối thoại đầu.</dd></div>
+<div class="entry"><dt><strong>The Litany Against Fear</strong></dt><dd><span class="deferred">[Giải thích ngay trong cảnh]</span> Bài niệm tâm trí Paul tự nhắc khi giữ bình tĩnh trong cảnh sát hạch đầu sách.</dd></div>
+<div class="entry"><dt><strong>Mentat / Landsraad / CHOAM</strong><span class="ipa">/ˈmɛntæt/ · /ˈlændzrɑːd/ · /ˈtʃoʊm/</span></dt><dd>Người thay máy tính, hội đồng Đại Gia tộc, liên minh thương mại.</dd></div>
+<div class="entry"><dt><strong>Fremen</strong><span class="ipa">/ˈfrɛmən/</span></dt><dd>Cư dân bản địa sống sâu ở rìa sa mạc Arrakis.</dd></div>
+  </dl>
+</section>
+
+<section class="block">
+  <h2>03. Dàn nhân vật mở màn</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Paul Atreides</strong><span class="ipa">/əˈtreɪdiːz/</span></dt><dd>Công tử 15 tuổi điềm tĩnh, hay mơ lặp lại về hang động sa mạc.</dd></div>
+<div class="entry"><dt><strong>Lady Jessica</strong></dt><dd>Mẹ Paul, thành viên Bene Gesserit sắc sảo, kiềm chế.</dd></div>
+<div class="entry"><dt><strong>Reverend Mother Gaius Helen Mohiam</strong><span class="ipa">/ˈɡaɪəs ˈhɛlən moʊˈhiːəm/</span></dt><dd>Nữ tu cấp cao đến Caladan kiểm tra Paul.</dd></div>
+<div class="entry"><dt><strong>Duke Leto Atreides</strong></dt><dd>Cha Paul, chỉ đạo cuộc di dời sang Arrakis.</dd></div>
+<div class="entry"><dt><strong>Baron Vladimir Harkonnen</strong><span class="ipa">/ˈhɑːrkənən/</span></dt><dd>Kẻ thù truyền kiếp từng nắm Arrakis, xuất hiện tại Giedi Prime.</dd></div>
+  </dl>
+  <p class="also-mentioned"><strong>Cũng xuất hiện ở mở màn:</strong> <strong>Feyd-Rautha</strong> <span class="ipa-inline">/ˌfeɪd ˈraʊθə/</span> (cháu trai Nam tước) · <strong>Piter de Vries</strong> <span class="ipa-inline">/ˈpiːtər də ˈvriːz/</span> (Mentat nhà Harkonnen) · <strong>Thufir Hawat</strong> <span class="ipa-inline">/ˈθuːfɪər həˈwɑːt/</span> (Mentat an ninh) · <strong>Gurney Halleck</strong> (chiến sư dạy chiến đấu) · <strong>Duncan Idaho</strong> (kiếm sư cận vệ) · <strong>Dr. Wellington Yueh</strong> <span class="ipa-inline">/ˈjuːeɪ/</span> (bác sĩ trường Suk)</p>
+</section>
+
+<section class="block">
+  <h2>04. Cách đọc để không bị khựng (Style &amp; Pacing Watchouts)</h2>
+  <ul>
+    <li><strong>Không có số chương:</strong> Chia 3 Book; mỗi đoạn mở bằng lời trích của <strong>Princess Irulan</strong> về <strong>Muad'Dib</strong>.</li>
+<li><strong>Chữ in nghiêng:</strong> Điểm nhìn đổi nhanh; đoạn <em>in nghiêng</em> là suy nghĩ nội tâm.</li>
+<li><strong>Phụ lục cuối sách:</strong> Tránh mở sớm <code class="term-ref">Terminology of the Imperium</code> kẻo vướng tiết lộ giữa truyện.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>05. Điểm neo chú ý (What to Watch For)</h2>
+  <ul>
+    <li>Tương phản sinh thái nước mưa ở Caladan và cát gió ở Arrakis.</li>
+<li>Khoảng lệch giữa lời ngoại giao và độc thoại <em>in nghiêng</em> bên dưới.</li>
+<li>Cách Paul dùng bài tập hơi thở và tâm trí trước áp lực.</li>
+  </ul>
+</section>
+    <section class="checkpoints-wrap"><h2>Các mốc đọc tiếp (đang thu gọn để tránh spoil)</h2><p class="gate-note">Chỉ bấm mở từng mốc khi bạn đã đọc tới đúng phần đó trên Kindle.</p>
+      <details class="eink-gate">
+        <summary>Mốc đọc tiếp: Book Two: Muad&#39;Dib (~38% Kindle) - Chỉ mở khi đã đọc tới mốc này</summary>
+        <div class="eink-gate-body">
+          <p class="boundary"><strong>Ranh giới không spoil:</strong> ~38% Kindle - Trang tiêu đề Book Two: Muad&#39;Dib (sau đêm Arrakeen và chuyến thoát vào bão cát)</p>
+          <p class="gate-note">Chỉ mở khóa khi bạn đã đọc hết Book One: Dune (nhà Atreides sụp đổ tại Arrakeen) và vừa chạm trang tiêu đề Book Two: Muad&#39;Dib.</p>
+          
+
+<section class="block">
+  <h2>01. Tóm tắt quay lại mạch đọc (Re-entry Recap)</h2>
+  <p>Sau vụ phản bội và cuộc tập kích đêm ở Arrakeen, nhà <strong>Atreides</strong> tan rã. Paul và <strong>Lady Jessica</strong> thoát khỏi thành phố bằng tàu bay vào sâu vùng cát đỏ, buộc phải học cách sinh tồn trước cả bão cát lẫn hiểm họa dưới lòng đất.</p>
+</section>
+
+<section class="block">
+  <h2>02. Từ điển thế giới &amp; Ngôn ngữ đặc thù (No-Spoiler Glossary)</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Fremkit / Stilltent</strong></dt><dd>Túi đồ sinh tồn và lều tái chế hơi ẩm kín gió giúp người sống sót qua cơn nóng sa mạc.</dd></div>
+<div class="entry"><dt><strong>Thumper</strong></dt><dd>Thiết bị gõ nhịp đều xuống cát để dẫn dụ sâu cát từ xa.</dd></div>
+<div class="entry"><dt><strong>Sietch</strong><span class="ipa">/siːtʃ/</span></dt><dd>Hang trú ẩn cộng đồng của người Fremen ẩn sâu trong vách đá sa mạc.</dd></div>
+<div class="entry"><dt><strong>Shai-Hulud</strong><span class="ipa">/ˌʃaɪ huːˈluːd/</span></dt><dd>Cách gọi kính cẩn của người Fremen dành cho loài sâu cát khổng lồ.</dd></div>
+<div class="entry"><dt><strong>Lisan al-Gaib / Mahdi</strong><span class="ipa">/lɪˈsɑːn æl ˈɡɑːɪb/ · /ˈmɑːdi/</span></dt><dd>Danh xưng tiên tri người Fremen dành cho người từ ngoài hành tinh đến; Book Two đi sâu vào cách người Fremen thực hành niềm tin này.</dd></div>
+  </dl>
+</section>
+
+<section class="block">
+  <h2>03. Dàn nhân vật mở màn</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Stilgar</strong><span class="ipa">/ˈstɪlɡɑːr/</span></dt><dd>Thủ lĩnh điềm đạm của nhóm Fremen sâu trong sa mạc.</dd></div>
+<div class="entry"><dt><strong>Chani</strong><span class="ipa">/ˈtʃɑːni/</span></dt><dd>Cô gái Fremen nhanh nhẹn gắn với bộ tộc, từng thoảng hiện trong giấc mơ Paul.</dd></div>
+  </dl>
+  
+</section>
+
+<section class="block">
+  <h2>04. Cách đọc để không bị khựng (Style &amp; Pacing Watchouts)</h2>
+  <ul>
+    <li><strong>Bước chuyển nhịp:</strong> Không khí cung đình trong Book One nhường chỗ cho luật lệ khắc nghiệt, sinh thái và văn hóa nước của Fremen.</li>
+<li><strong>Thuật ngữ gốc Ả Rập:</strong> Herbert cố ý đưa vào để tạo chiều sâu bộ tộc; nghĩa thường lộ ra ngay trong ngữ cảnh hội thoại.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>05. Điểm neo chú ý (What to Watch For)</h2>
+  <ul>
+    <li>Cách hai mẹ con Paul tự điều chỉnh phản xạ từ quý tộc Caladan sang kỷ luật tiết kiệm nước.</li>
+<li>Sự khác biệt giữa cách người ngoài và người Fremen nhìn nhận cùng một lời đồn tiên tri.</li>
+  </ul>
+</section>
+        </div>
+      </details>
+
+      <details class="eink-gate">
+        <summary>Mốc đọc tiếp: Book Three: The Prophet (~72% Kindle) - Chỉ mở khi đã đọc tới mốc này</summary>
+        <div class="eink-gate-body">
+          <p class="boundary"><strong>Ranh giới không spoil:</strong> ~72% Kindle - Trang tiêu đề Book Three: The Prophet (sau khoảng nhảy thời gian 2 năm tại sa mạc)</p>
+          <p class="gate-note">Chỉ mở khóa khi bạn đã đọc xong Book Two: Muad&#39;Dib và vừa tới trang tiêu đề Book Three: The Prophet.</p>
+          
+
+<section class="block">
+  <h2>01. Tóm tắt quay lại mạch đọc (Re-entry Recap)</h2>
+  <p>Paul mang tên <strong>Muad'Dib</strong> (tên riêng bộ tộc: <strong>Usul</strong>) hòa nhập sâu với người Fremen tại Sietch Tabr và gắn bó với <strong>Chani</strong>. Gia đình có thêm em gái <strong>Alia</strong> với nhận thức dị thường từ trong bụng mẹ.</p>
+</section>
+
+<section class="block">
+  <h2>02. Từ điển thế giới &amp; Ngôn ngữ đặc thù (No-Spoiler Glossary)</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Fedaykin</strong><span class="ipa">/fɛˈdaɪkɪn/</span></dt><dd>Đội chiến binh cảm tử tinh nhuệ người Fremen do Paul huấn luyện.</dd></div>
+<div class="entry"><dt><strong>Spacing Guild</strong></dt><dd>Tổ chức nắm độc quyền du hành liên sao, khiến cả Hoàng đế lẫn các Đại Gia tộc phải kiêng nể.</dd></div>
+<div class="entry"><dt><strong>Padishah Emperor</strong><span class="ipa">/ˈpɑːdɪʃɑː/</span></dt><dd>Tước hiệu hoàng đế đứng đầu đế chế liên hành tinh.</dd></div>
+<div class="entry"><dt><strong>Sardaukar</strong><span class="ipa">/ˈsɑːrdəkɑːr/</span></dt><dd>Đội quân thiện chiến riêng của Hoàng đế nhà Corrino, đối trọng chính trên chiến trường Arrakis.</dd></div>
+  </dl>
+</section>
+
+<section class="block">
+  <h2>03. Dàn nhân vật mở màn</h2>
+  <dl class="entries">
+    <div class="entry"><dt><strong>Alia</strong><span class="ipa">/ɑːˈliːə/</span></dt><dd>Em gái nhỏ của Paul, nói chuyện chín chắn khác hẳn tuổi thật.</dd></div>
+<div class="entry"><dt><strong>Emperor Shaddam IV</strong><span class="ipa">/ʃəˈdɑːm/</span></dt><dd>Hoàng đế nhà Corrino, người cầm trịch thế cân bằng quyền lực của đế chế.</dd></div>
+<div class="entry"><dt><strong>Count Hasimir Fenring</strong><span class="ipa">/ˈhæsɪmɪər ˈfɛnrɪŋ/</span></dt><dd>Sứ giả thân tín và kín kẽ của Hoàng đế, giỏi quan sát và ngoại giao ngầm.</dd></div>
+  </dl>
+  
+</section>
+
+<section class="block">
+  <h2>04. Cách đọc để không bị khựng (Style &amp; Pacing Watchouts)</h2>
+  <ul>
+    <li><strong>Khoảng nhảy thời gian:</strong> Giữa hai Book có quãng trống ngắn nhưng thế cờ quân sự đã dịch chuyển lớn; bám sát các đoạn epigraph đầu mỗi phần để bắt kịp mốc.</li>
+<li><strong>Góc nhìn mở rộng:</strong> Tuyến kể cắt nhanh hơn giữa Sietch Tabr, Arrakeen và phe triều đình.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>05. Điểm neo chú ý (What to Watch For)</h2>
+  <ul>
+    <li>Cách câu chữ trong lời trích sử liệu của Princess Irulan đối chiếu với hành động thực tế của các phe.</li>
+<li>Áp lực giữa mong muốn cá nhân và sức nặng của biểu tượng tôn giáo đang lớn dần trên cát Arrakis.</li>
+  </ul>
+</section>
+        </div>
+      </details></section>
+  </main>
+
+  <footer>
+    <span>Cập nhật: 2026-12-25</span>
+    <a href="https://github.com/blackcatyfu-ops/pre-read-briefing/issues/new?labels=glossary-feedback&title=%5BGlossary%5D%20Dune%20(B%E1%BA%A3n%20E-ink)%20-%20&body=T%C3%AAn%20s%C3%A1ch%20%26%20m%E1%BB%91c%20hi%E1%BB%87n%20t%E1%BA%A1i%3A%20Dune%20-%20M%E1%BB%9F%20m%C3%A0n%0ARanh%20gi%E1%BB%9Bi%20%C4%91ang%20xem%3A%20~5%25%20Kindle%20-%20%C4%90%E1%BA%A7u%20Book%20One%3A%20Dune%20(2%20%C4%91o%E1%BA%A1n%20%C4%91%E1%BA%A7u%20m%E1%BB%9F%20b%E1%BA%B1ng%20epigraph%20c%E1%BB%A7a%20Irulan%20t%E1%BA%A1i%20Caladan%20v%C3%A0%20Giedi%20Prime%2C%20tr%C6%B0%E1%BB%9Bc%20chuy%E1%BA%BFn%20bay%20sang%20Arrakis)%0AT%E1%BB%AB%20v%E1%BB%B1ng%20%2F%20nh%C3%A2n%20v%E1%BA%ADt%20b%E1%BB%8B%20kh%E1%BB%B1ng%3A%20%0AV%E1%BB%8B%20tr%C3%AD%20tr%C3%AAn%20Kindle%20(%25)%3A%20%0ANg%E1%BB%AF%20c%E1%BA%A3nh%20ng%E1%BA%AFn%20(tr%C3%A1nh%20spoil)%3A%20">Bị khựng ở từ nào? Báo bổ sung</a>
+  </footer>
+</body>
+</html>

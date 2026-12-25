@@ -17,9 +17,7 @@
   <link rel="canonical" href="https://blackcatyfu-ops.github.io/pre-read-briefing/">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23201a13'/%3E%3Cpath d='M16 14h22c7 0 12 5 12 12v24H28c-6 0-12-4-12-10V14z' fill='%23f6f0e4'/%3E%3Cpath d='M25 14v30' stroke='%239a681c' stroke-width='3'/%3E%3Ccircle cx='39' cy='28' r='4' fill='%239a681c'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -112,6 +110,8 @@
 
       <div class="reader-header" id="reader-header"></div>
 
+      <div class="checkpoint-bar" id="checkpoint-bar" role="tablist" aria-label="Các mốc đọc của sách" hidden></div>
+
       <nav class="section-jumps" id="section-jumps" aria-label="Đi tới từng mục trong bản brief">
         <a href="#sec-01" class="jump-link" data-section="sec-01">01 Bối cảnh</a>
         <a href="#sec-02" class="jump-link" data-section="sec-02">02 Từ điển</a>
@@ -122,8 +122,23 @@
 
       <div class="brief-sheet" id="brief-sheet"></div>
 
+      <div class="reader-utility-bar" id="reader-utility-bar" aria-label="Phản hồi và tải về"></div>
+
       <footer class="reader-footer" id="reader-footer"></footer>
     </article>
+
+    <noscript>
+      <section class="noscript-shelf" aria-label="Danh mục bản tĩnh cho trình duyệt E-ink và không bật JavaScript">
+        <h2>Danh mục bản tĩnh (E-ink / Không bật JavaScript)</h2>
+        <!-- STATIC-NOSCRIPT-START -->
+        <ul>
+        <li><a href="books/klara-and-the-sun.html"><strong>Klara and the Sun</strong> (Kazuo Ishiguro, 2021)</a> · <a href="assets/epubs/klara-and-the-sun.epub" download>Tải EPUB</a></li>
+        <li><a href="books/dune.html"><strong>Dune</strong> (Frank Herbert, 1965)</a> · <a href="assets/epubs/dune.epub" download>Tải EPUB</a></li>
+        <li><a href="books/dune-messiah.html"><strong>Dune Messiah</strong> (Frank Herbert, 1969)</a> · <a href="assets/epubs/dune-messiah.epub" download>Tải EPUB</a></li>
+        </ul>
+        <!-- STATIC-NOSCRIPT-END -->
+      </section>
+    </noscript>
   </main>
 
   <footer class="site-footer">

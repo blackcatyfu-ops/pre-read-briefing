@@ -1,0 +1,30 @@
+name: Báo từ vựng gây khựng (Glossary Feedback)
+description: Gửi từ tiếng Anh, tên nhân vật hoặc mốc Kindle khiến bạn bị khựng khi đọc để bổ sung vào bản brief (không spoil).
+title: "[Glossary] <Tên sách> - <Từ vựng / Nhân vật>"
+labels: ["glossary-feedback"]
+body:
+  - type: input
+    id: book
+    attributes:
+      label: Tên sách & mốc hiện tại
+      placeholder: "vd: Dune - Mở màn (~5% Kindle)"
+    validations:
+      required: true
+  - type: input
+    id: term
+    attributes:
+      label: Từ vựng hoặc nhân vật bị khựng
+      placeholder: "vd: faufreluches, Baliset..."
+    validations:
+      required: true
+  - type: input
+    id: progress
+    attributes:
+      label: Vị trí trên Kindle (%)
+      placeholder: "vd: 12% Kindle"
+  - type: textarea
+    id: note
+    attributes:
+      label: Ngữ cảnh ngắn (tránh spoil)
+      description: Mô tả ngắn câu hỏi của bạn mà không tiết lộ tình tiết về sau.
+      placeholder: "Từ này xuất hiện khi nhân vật đang làm gì?"

@@ -2,8 +2,10 @@
   "use strict";
 
   const BOOKS = Array.isArray(window.PRE_READ_BOOKS) ? window.PRE_READ_BOOKS : [];
+  const REPO_ISSUES_NEW = "https://github.com/blackcatyfu-ops/pre-read-briefing/issues/new";
   const STORAGE_THEME = "prb-theme";
   const STORAGE_FONT = "prb-font-size";
+  const STORAGE_CHECKPOINTS = "prb-checkpoints-v1";
   const FONT_MIN = 15;
   const FONT_MAX = 21;
   const FONT_DEFAULT = 16.5;
@@ -31,7 +33,9 @@
     bookSwitcher: document.getElementById("book-switcher"),
     copyLinkBtn: document.getElementById("copy-link-btn"),
     readerHeader: document.getElementById("reader-header"),
+    checkpointBar: document.getElementById("checkpoint-bar"),
     briefSheet: document.getElementById("brief-sheet"),
+    readerUtilityBar: document.getElementById("reader-utility-bar"),
     readerFooter: document.getElementById("reader-footer"),
     sectionJumps: document.getElementById("section-jumps"),
     toast: document.getElementById("toast")
@@ -40,6 +44,7 @@
   let activeGenre = "Tất cả";
   let searchQuery = "";
   let currentBookId = null;
+  let currentCheckpointId = null;
   let toastTimer = null;
   let jumpObserver = null;
 
@@ -77,6 +82,44 @@
     toastTimer = setTimeout(() => {
       els.toast.hidden = true;
     }, 2200);
+  }
+
+  function getUnlockedMap() {
+    try {
+      const raw = localStorage.getItem(STORAGE_CHECKPOINTS);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function isUnlocked(bookId, cpId) {
+    if (!cpId) return true;
+    const map = getUnlockedMap();
+    return Array.isArray(map[bookId]) && map[bookId].includes(cpId);
+  }
+
+  function unlockCheckpoint(bookId, cpId) {
+    const map = getUnlockedMap();
+    const list = Array.isArray(map[bookId]) ? map[bookId] : [];
+    if (!list.includes(cpId)) {
+      list.push(cpId);
+      map[bookId] = list;
+      try {
+        localStorage.setItem(STORAGE_CHECKPOINTS, JSON.stringify(map));
+      } catch (_) {}
+    }
+  }
+
+  function lockCheckpoint(bookId, cpId) {
+    const map = getUnlockedMap();
+    if (!Array.isArray(map[bookId])) return;
+    map[bookId] = map[bookId].filter((id) => id !== cpId);
+    try {
+      localStorage.setItem(STORAGE_CHECKPOINTS, JSON.stringify(map));
+    } catch (_) {}
   }
 
   function applyTheme(theme) {
@@ -138,6 +181,20 @@
     return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6.2v5.4c0 4.6 3.2 8.2 7.5 9.4 4.3-1.2 7.5-4.8 7.5-9.4V6.2L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m9 12.2 2 2 4-4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
+  function lockIconSvg(size) {
+    const s = size || 12;
+    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`;
+  }
+
+  function checkIconSvg() {
+    return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+
+  function shortOpeningProgress(boundary) {
+    const m = String(boundary || "").match(/~\s*\d+%[^-·,]*/);
+    return m ? m[0].trim() : "Mở đầu";
+  }
+
   function collectGenres() {
     const set = new Set(["Tất cả"]);
     BOOKS.forEach((b) => {
@@ -157,24 +214,40 @@
       .join("");
   }
 
+  function getBookSearchableText(book) {
+    const parts = [
+      book.title,
+      book.author,
+      book.teaser,
+      book.context,
+      book.series ? `${book.series.name} ${book.series.recap || ""}` : "",
+      ...(book.genres || []),
+      ...(book.glossary || []).map((g) => `${g.term} ${g.ipa || ""} ${g.def}`),
+      ...(book.cast || []).map((c) => `${c.name} ${c.ipa || ""} ${c.role}`),
+      ...(book.alsoMentioned || []).map((a) => `${a.name} ${a.ipa || ""} ${a.role}`)
+    ];
+
+    (book.checkpoints || []).forEach((cp) => {
+      if (!isUnlocked(book.id, cp.id)) return;
+      parts.push(
+        cp.label,
+        cp.recap || "",
+        ...(cp.glossary || []).map((g) => `${g.term} ${g.ipa || ""} ${g.def}`),
+        ...(cp.cast || []).map((c) => `${c.name} ${c.ipa || ""} ${c.role}`),
+        ...(cp.alsoMentioned || []).map((a) => `${a.name} ${a.ipa || ""} ${a.role}`)
+      );
+    });
+
+    return normalize(parts.join(" "));
+  }
+
   function getFilteredBooks() {
     const q = normalize(searchQuery);
     return BOOKS.filter((book) => {
       const matchesGenre = activeGenre === "Tất cả" || (book.genres || []).includes(activeGenre);
       if (!matchesGenre) return false;
       if (!q) return true;
-      const haystack = normalize(
-        [
-          book.title,
-          book.author,
-          book.teaser,
-          book.context,
-          ...(book.genres || []),
-          ...(book.glossary || []).map((g) => g.term + " " + g.def),
-          ...(book.cast || []).map((c) => c.name + " " + c.role)
-        ].join(" ")
-      );
-      return haystack.includes(q);
+      return getBookSearchableText(book).includes(q);
     });
   }
 
@@ -191,19 +264,24 @@
 
     els.booksGrid.innerHTML = filtered
       .map((book) => {
+        const seriesTag = book.series
+          ? `${escapeHtml(book.series.name)} #${escapeHtml(book.series.bookNumber)} · `
+          : "";
         const tags = (book.genres || []).map((t) => escapeHtml(t)).join(" · ");
+        const cpCount = Array.isArray(book.checkpoints) ? book.checkpoints.length : 0;
+        const metaExtra = cpCount > 0 ? ` · ${cpCount} mốc đọc tiếp` : "";
         return (
           `<article class="book-entry" tabindex="0" role="link" data-book-id="${escapeHtml(book.id)}" id="card-${escapeHtml(book.id)}" aria-label="Mở bản brief ${escapeHtml(book.title)} của ${escapeHtml(book.author)}">` +
           buildCoverMarkup(book, false) +
           `<div class="book-meta-col">` +
-          `<div class="book-tags">${tags} · ${escapeHtml(book.year)}</div>` +
+          `<div class="book-tags">${seriesTag}${tags} · ${escapeHtml(book.year)}</div>` +
           `<h2 class="book-title">${escapeHtml(book.title)}</h2>` +
           `<p class="book-author">${escapeHtml(book.author)}</p>` +
           `<p class="book-teaser">${escapeHtml(book.teaser)}</p>` +
           `<div class="book-facts">` +
           `<span class="spoiler-badge">${shieldIconSvg()}<span>${escapeHtml(book.spoilerBoundary)}</span></span>` +
           `<div class="book-bottom-row">` +
-          `<span class="book-readtime">${escapeHtml(book.readTime)}</span>` +
+          `<span class="book-readtime">${escapeHtml(book.readTime)}${escapeHtml(metaExtra)}</span>` +
           `<span class="book-cta">Đọc bản brief <span class="book-cta-arrow" aria-hidden="true">→</span></span>` +
           `</div>` +
           `</div>` +
@@ -214,37 +292,67 @@
       .join("");
   }
 
+  function indexSectionEntries(results, book, cp, sectionData, q) {
+    const cpId = cp ? cp.id : "";
+    const scopeLabel = cp ? `${book.title} (${cp.label})` : book.title;
+
+    (sectionData.glossary || []).forEach((item, idx) => {
+      const hay = normalize(`${item.term} ${item.ipa || ""} ${item.def}`);
+      if (hay.includes(q)) {
+        results.push({
+          bookId: book.id,
+          cpId,
+          scopeLabel,
+          kind: "glossary",
+          anchorId: `entry-glossary-${idx}`,
+          label: item.term,
+          desc: stripHtml(item.def)
+        });
+      }
+    });
+
+    (sectionData.cast || []).forEach((item, idx) => {
+      const hay = normalize(`${item.name} ${item.ipa || ""} ${item.role}`);
+      if (hay.includes(q)) {
+        results.push({
+          bookId: book.id,
+          cpId,
+          scopeLabel,
+          kind: "cast",
+          anchorId: `entry-cast-${idx}`,
+          label: item.name,
+          desc: stripHtml(item.role)
+        });
+      }
+    });
+
+    (sectionData.alsoMentioned || []).forEach((item, idx) => {
+      const hay = normalize(`${item.name} ${item.ipa || ""} ${item.role}`);
+      if (hay.includes(q)) {
+        results.push({
+          bookId: book.id,
+          cpId,
+          scopeLabel,
+          kind: "also",
+          anchorId: "entry-also-mentioned",
+          label: item.name,
+          desc: stripHtml(item.role)
+        });
+      }
+    });
+  }
+
   function findQuickMatches(query) {
     const q = normalize(query);
     if (q.length < 2) return [];
     const results = [];
 
     BOOKS.forEach((book) => {
-      (book.glossary || []).forEach((item, idx) => {
-        const hay = normalize(item.term + " " + item.def);
-        if (hay.includes(q)) {
-          results.push({
-            bookId: book.id,
-            bookTitle: book.title,
-            kind: "glossary",
-            anchorId: `entry-glossary-${idx}`,
-            label: item.term,
-            desc: stripHtml(item.def)
-          });
-        }
-      });
-      (book.cast || []).forEach((item, idx) => {
-        const hay = normalize(item.name + " " + item.role);
-        if (hay.includes(q)) {
-          results.push({
-            bookId: book.id,
-            bookTitle: book.title,
-            kind: "cast",
-            anchorId: `entry-cast-${idx}`,
-            label: item.name,
-            desc: stripHtml(item.role)
-          });
-        }
+      indexSectionEntries(results, book, null, book, q);
+      (book.checkpoints || []).forEach((cp) => {
+        // Spoiler isolation: never index locked checkpoints
+        if (!isUnlocked(book.id, cp.id)) return;
+        indexSectionEntries(results, book, cp, cp, q);
       });
     });
 
@@ -260,20 +368,26 @@
     }
     const matches = findQuickMatches(trimmed);
     if (matches.length === 0) {
-      els.quickMatches.innerHTML = `<div class="quick-match-empty">Không có thuật ngữ hoặc nhân vật nào khớp với "${escapeHtml(trimmed)}".</div>`;
+      els.quickMatches.innerHTML = `<div class="quick-match-empty">Không có mục nào khớp với "${escapeHtml(trimmed)}" trong các mốc đã mở khóa.</div>`;
       els.quickMatches.hidden = false;
       return;
     }
 
+    const kindLabel = (k) => {
+      if (k === "glossary") return "Từ điển";
+      if (k === "also") return "Xuất hiện sớm";
+      return "Nhân vật";
+    };
+
     els.quickMatches.innerHTML =
-      `<div class="quick-matches-head">Khớp nhanh ${matches.length} mục từ điển &amp; nhân vật</div>` +
+      `<div class="quick-matches-head">Khớp nhanh ${matches.length} mục (chỉ tìm trong mốc đã mở)</div>` +
       matches
         .map(
           (m) =>
-            `<button type="button" class="quick-match-item" data-book-id="${escapeHtml(m.bookId)}" data-anchor="${escapeHtml(m.anchorId)}">` +
+            `<button type="button" class="quick-match-item" data-book-id="${escapeHtml(m.bookId)}" data-cp-id="${escapeHtml(m.cpId)}" data-anchor="${escapeHtml(m.anchorId)}">` +
             `<div class="qm-top">` +
             `<span class="qm-term">${escapeHtml(m.label)}</span>` +
-            `<span class="qm-book">${escapeHtml(m.bookTitle)} · ${m.kind === "glossary" ? "Từ điển" : "Nhân vật"}</span>` +
+            `<span class="qm-book">${escapeHtml(m.scopeLabel)} · ${kindLabel(m.kind)}</span>` +
             `</div>` +
             `<span class="qm-desc">${escapeHtml(m.desc)}</span>` +
             `</button>`
@@ -287,6 +401,56 @@
       const active = b.id === activeId;
       return `<button type="button" class="switch-btn${active ? " active" : ""}" data-switch-book="${escapeHtml(b.id)}" aria-current="${active ? "page" : "false"}">${escapeHtml(b.title)}</button>`;
     }).join("");
+  }
+
+  function renderCheckpointBar(book, activeCpId) {
+    const cps = Array.isArray(book.checkpoints) ? book.checkpoints : [];
+    if (cps.length === 0) {
+      els.checkpointBar.hidden = true;
+      els.checkpointBar.innerHTML = "";
+      return;
+    }
+
+    const openActive = !activeCpId;
+    const tabs = [
+      `<button type="button" role="tab" class="cp-tab${openActive ? " active" : ""}" aria-selected="${openActive}" data-cp-tab="">` +
+      `<span>Mở màn</span>` +
+      `<span class="cp-tab-meta">${escapeHtml(shortOpeningProgress(book.spoilerBoundary))}</span>` +
+      `</button>`
+    ];
+
+    cps.forEach((cp) => {
+      const active = activeCpId === cp.id;
+      const unlocked = isUnlocked(book.id, cp.id);
+      const icon = unlocked ? checkIconSvg() : lockIconSvg(11);
+      tabs.push(
+        `<button type="button" role="tab" class="cp-tab${active ? " active" : ""}" aria-selected="${active}" data-cp-tab="${escapeHtml(cp.id)}">` +
+        icon +
+        `<span>${escapeHtml(cp.label)}</span>` +
+        `<span class="cp-tab-meta">${escapeHtml(cp.progress || "")}</span>` +
+        `</button>`
+      );
+    });
+
+    els.checkpointBar.innerHTML = tabs.join("");
+    els.checkpointBar.hidden = false;
+  }
+
+  function buildIssueUrl(book, activeBoundary, activeLabel) {
+    const title = `[Glossary] ${book.title} (${activeLabel}) - `;
+    const body = [
+      `Tên sách & mốc hiện tại: ${book.title} - ${activeLabel}`,
+      `Ranh giới đang xem: ${activeBoundary}`,
+      `Từ vựng / nhân vật bị khựng: `,
+      `Vị trí trên Kindle (%): `,
+      `Ngữ cảnh ngắn (tránh spoil): `
+    ].join("\n");
+    const params = new URLSearchParams({
+      labels: "glossary-feedback",
+      title,
+      body
+    });
+    return `${REPO_ISSUES_NEW}?${params.toString()}`;
   }
 
   function setupSectionObserver() {
@@ -322,91 +486,217 @@
     sections.forEach((sec) => jumpObserver.observe(sec));
   }
 
-  function openBook(bookId, anchorId) {
+  function renderAlsoMentioned(items) {
+    if (!Array.isArray(items) || items.length === 0) return "";
+    const parts = items.map((item) => {
+      const ipa = item.ipa ? ` <span class="also-mentioned-ipa">${escapeHtml(item.ipa)}</span>` : "";
+      return `<strong>${escapeHtml(item.name)}</strong>${ipa} (${item.role})`;
+    });
+    return (
+      `<div class="also-mentioned-box" id="entry-also-mentioned">` +
+      `<span class="also-mentioned-label">Cũng xuất hiện ở mở màn:</span>` +
+      parts.join(" · ") +
+      `</div>`
+    );
+  }
+
+  function renderBriefingContent(book, cp) {
+    const data = cp || book;
+    const isNonFiction = book.type === "nonfiction";
+    const sec1Title = cp
+      ? "Tóm tắt quay lại mạch đọc"
+      : isNonFiction
+        ? "Bối cảnh & Vấn đề cốt lõi"
+        : "Bối cảnh & Tông truyện";
+    const sec1En = cp ? "Re-entry Recap" : "";
+    const sec3Title = isNonFiction ? "Trục khái niệm & Các phe" : "Dàn nhân vật mở màn";
+    const sec3En = cp ? "Checkpoint Cast" : isNonFiction ? "Core Frameworks" : "Starting Cast";
+    const sec1Body = cp ? cp.recap : book.context;
+
+    const seriesMarkup =
+      !cp && book.series && book.series.recap
+        ? `<div class="series-recap-box">` +
+          `<div class="series-recap-label">Bối cảnh từ cuốn trước · ${escapeHtml(book.series.previousTitle || book.series.name)}</div>` +
+          `<p class="series-recap-text">${book.series.recap}</p>` +
+          `</div>`
+        : "";
+
+    const glossaryHtml = (data.glossary || [])
+      .map((g, idx) => {
+        const ipa = g.ipa ? `<span class="entry-ipa">${escapeHtml(g.ipa)}</span>` : "";
+        const deferred = g.deferred
+          ? `<span class="deferred-tag">Giải thích ngay trong cảnh</span>`
+          : "";
+        return (
+          `<div class="entry-item" id="entry-glossary-${idx}">` +
+          `<dt class="entry-term"><span class="entry-term-main">${escapeHtml(g.term)}</span>${ipa}</dt>` +
+          `<dd class="entry-def">${deferred}${g.def}</dd>` +
+          `</div>`
+        );
+      })
+      .join("");
+
+    const castHtml = (data.cast || [])
+      .map((c, idx) => {
+        const ipa = c.ipa ? `<span class="entry-ipa">${escapeHtml(c.ipa)}</span>` : "";
+        return (
+          `<div class="entry-item" id="entry-cast-${idx}">` +
+          `<dt class="entry-term"><span class="entry-term-main">${escapeHtml(c.name)}</span>${ipa}</dt>` +
+          `<dd class="entry-def">${c.role}</dd>` +
+          `</div>`
+        );
+      })
+      .join("");
+
+    const relockHtml = cp
+      ? `<div class="cp-relock-wrap">` +
+        `<button type="button" class="cp-relock-btn" id="cp-relock-btn" data-book-id="${escapeHtml(book.id)}" data-cp-id="${escapeHtml(cp.id)}">` +
+        lockIconSvg(12) +
+        `<span>Khóa lại mốc này</span>` +
+        `</button></div>`
+      : "";
+
+    // Update jump link 01 label to match opening vs checkpoint
+    const firstJump = els.sectionJumps.querySelector('[data-section="sec-01"]');
+    if (firstJump) {
+      firstJump.textContent = cp ? "01 Tóm tắt lại" : "01 Bối cảnh";
+    }
+
+    els.briefSheet.innerHTML =
+      seriesMarkup +
+      `<section class="brief-section" id="sec-01">` +
+      `<div class="sec-heading"><span class="sec-num">01</span><h3 class="sec-title">${escapeHtml(sec1Title)}${sec1En ? `<span class="sec-en">(${escapeHtml(sec1En)})</span>` : ""}</h3></div>` +
+      `<p class="brief-prose">${sec1Body}</p>` +
+      `</section>` +
+
+      `<section class="brief-section" id="sec-02">` +
+      `<div class="sec-heading"><span class="sec-num">02</span><h3 class="sec-title">Từ điển thế giới &amp; Ngôn ngữ đặc thù<span class="sec-en">(No-Spoiler Glossary)</span></h3></div>` +
+      `<dl class="entry-list">${glossaryHtml}</dl>` +
+      `</section>` +
+
+      `<section class="brief-section" id="sec-03">` +
+      `<div class="sec-heading"><span class="sec-num">03</span><h3 class="sec-title">${escapeHtml(sec3Title)}<span class="sec-en">(${escapeHtml(sec3En)})</span></h3></div>` +
+      `<dl class="entry-list">${castHtml}</dl>` +
+      renderAlsoMentioned(data.alsoMentioned) +
+      `</section>` +
+
+      `<section class="brief-section" id="sec-04">` +
+      `<div class="sec-heading"><span class="sec-num">04</span><h3 class="sec-title">Cách đọc để không bị khựng<span class="sec-en">(Style &amp; Pacing Watchouts)</span></h3></div>` +
+      `<ul class="clean-list">${(data.watchouts || []).map((w) => `<li>${w}</li>`).join("")}</ul>` +
+      `</section>` +
+
+      `<section class="brief-section" id="sec-05">` +
+      `<div class="sec-heading"><span class="sec-num">05</span><h3 class="sec-title">Điểm neo chú ý<span class="sec-en">(What to Watch For)</span></h3></div>` +
+      `<ul class="clean-list">${(data.anchors || []).map((a) => `<li>${a}</li>`).join("")}</ul>` +
+      `</section>` +
+      relockHtml;
+
+    const relockBtn = document.getElementById("cp-relock-btn");
+    if (relockBtn) {
+      relockBtn.addEventListener("click", () => {
+        lockCheckpoint(book.id, cp.id);
+        renderQuickMatches();
+        showToast("Đã khóa lại mốc đọc này.");
+        openBook(book.id, null, cp.id);
+      });
+    }
+  }
+
+  function renderCheckpointGate(book, cp) {
+    // Strictly never render checkpoint recap/glossary/cast markup while locked
+    els.briefSheet.innerHTML =
+      `<div class="checkpoint-gate">` +
+      `<div class="gate-icon">${lockIconSvg(20)}</div>` +
+      `<p class="gate-kicker">Khóa bảo vệ chống spoil · ${escapeHtml(cp.progress || "")}</p>` +
+      `<h3 class="gate-title">${escapeHtml(cp.label)}</h3>` +
+      `<p class="gate-desc">${escapeHtml(cp.gatePrompt || "Chỉ mở mốc này khi bạn đã đọc tới đúng cảnh mốc trên Kindle.")}</p>` +
+      `<div class="gate-actions">` +
+      `<button type="button" class="gate-confirm-btn" id="gate-confirm-btn">Tôi đã đọc tới mốc này - Mở khóa</button>` +
+      `<button type="button" class="gate-cancel-btn" id="gate-cancel-btn">Quay lại Mở màn</button>` +
+      `</div>` +
+      `</div>`;
+
+    document.getElementById("gate-confirm-btn").addEventListener("click", () => {
+      unlockCheckpoint(book.id, cp.id);
+      renderQuickMatches();
+      showToast(`Đã mở khóa mốc ${cp.label}.`);
+      openBook(book.id, null, cp.id);
+    });
+
+    document.getElementById("gate-cancel-btn").addEventListener("click", () => {
+      navigateToBook(book.id, null, null);
+    });
+  }
+
+  function openBook(bookId, anchorId, cpId) {
     const book = BOOKS.find((b) => b.id === bookId);
     if (!book) {
       openShelf();
       return;
     }
 
+    const cps = Array.isArray(book.checkpoints) ? book.checkpoints : [];
+    const activeCp = cpId ? cps.find((c) => c.id === cpId) || null : null;
+    const gateLocked = Boolean(activeCp && !isUnlocked(book.id, activeCp.id));
+
     currentBookId = book.id;
+    currentCheckpointId = activeCp ? activeCp.id : null;
     els.shelfView.hidden = true;
     els.readerView.hidden = false;
-    document.title = `${book.title} | Pre-read Briefing`;
+    document.title = activeCp
+      ? `${book.title} (${activeCp.label}) | Pre-read Briefing`
+      : `${book.title} | Pre-read Briefing`;
 
     renderBookSwitcher(book.id);
 
-    const isNonFiction = book.type === "nonfiction";
-    const sec1Title = isNonFiction ? "Bối cảnh & Vấn đề cốt lõi" : "Bối cảnh & Tông truyện";
-    const sec3Title = isNonFiction ? "Trục khái niệm & Các phe" : "Dàn nhân vật mở màn";
+    const seriesKicker = book.series
+      ? `${book.series.name} #${book.series.bookNumber} · `
+      : "";
+    const activeBoundary = activeCp ? activeCp.spoilerBoundary : book.spoilerBoundary;
+    const activeLabel = activeCp ? activeCp.label : "Mở màn";
 
     els.readerHeader.innerHTML =
       buildCoverMarkup(book, true) +
       `<div>` +
-      `<p class="reader-kicker">${escapeHtml((book.genres || []).join(" · "))} · ${escapeHtml(book.year)}</p>` +
+      `<p class="reader-kicker">${escapeHtml(seriesKicker)}${escapeHtml((book.genres || []).join(" · "))} · ${escapeHtml(book.year)}</p>` +
       `<h2 class="reader-title">${escapeHtml(book.title)}</h2>` +
       `<p class="reader-author">${escapeHtml(book.author)}</p>` +
       `<div class="reader-meta-line">` +
       `<span>${escapeHtml(book.readTime)}</span>` +
       `<span>Cập nhật: ${escapeHtml(book.updatedAt || "2026")}</span>` +
       `</div>` +
-      `<p class="reader-boundary-note">${shieldIconSvg()}<span>Ranh giới không spoil: ${escapeHtml(book.spoilerBoundary)}</span></p>` +
+      `<p class="reader-boundary-note">${shieldIconSvg()}<span>Ranh giới không spoil: ${escapeHtml(activeBoundary)}</span></p>` +
       `</div>`;
 
-    els.briefSheet.innerHTML =
-      `<section class="brief-section" id="sec-01">` +
-      `<div class="sec-heading"><span class="sec-num">01</span><h3 class="sec-title">${escapeHtml(sec1Title)}</h3></div>` +
-      `<p class="brief-prose">${book.context}</p>` +
-      `</section>` +
+    renderCheckpointBar(book, currentCheckpointId);
 
-      `<section class="brief-section" id="sec-02">` +
-      `<div class="sec-heading"><span class="sec-num">02</span><h3 class="sec-title">Từ điển thế giới &amp; Ngôn ngữ đặc thù<span class="sec-en">(No-Spoiler Glossary)</span></h3></div>` +
-      `<dl class="entry-list">` +
-      (book.glossary || [])
-        .map(
-          (g, idx) =>
-            `<div class="entry-item" id="entry-glossary-${idx}">` +
-            `<dt class="entry-term">${escapeHtml(g.term)}</dt>` +
-            `<dd class="entry-def">${g.def}</dd>` +
-            `</div>`
-        )
-        .join("") +
-      `</dl>` +
-      `</section>` +
+    if (gateLocked) {
+      els.sectionJumps.hidden = true;
+      if (jumpObserver) {
+        jumpObserver.disconnect();
+        jumpObserver = null;
+      }
+      renderCheckpointGate(book, activeCp);
+    } else {
+      els.sectionJumps.hidden = false;
+      renderBriefingContent(book, activeCp);
+      setupSectionObserver();
+    }
 
-      `<section class="brief-section" id="sec-03">` +
-      `<div class="sec-heading"><span class="sec-num">03</span><h3 class="sec-title">${escapeHtml(sec3Title)}<span class="sec-en">(${isNonFiction ? "Core Frameworks" : "Starting Cast"})</span></h3></div>` +
-      `<dl class="entry-list">` +
-      (book.cast || [])
-        .map(
-          (c, idx) =>
-            `<div class="entry-item" id="entry-cast-${idx}">` +
-            `<dt class="entry-term">${escapeHtml(c.name)}</dt>` +
-            `<dd class="entry-def">${c.role}</dd>` +
-            `</div>`
-        )
-        .join("") +
-      `</dl>` +
-      `</section>` +
+    const issueUrl = buildIssueUrl(book, activeBoundary, activeLabel);
+    const epubLink = book.epub
+      ? `<a class="util-link" href="${escapeHtml(book.epub)}" download>Tải EPUB (Kindle)</a>`
+      : "";
+    const einkLink = `<a class="util-link" href="books/${escapeHtml(book.id)}.html">Bản E-ink / In PDF</a>`;
 
-      `<section class="brief-section" id="sec-04">` +
-      `<div class="sec-heading"><span class="sec-num">04</span><h3 class="sec-title">Cách đọc để không bị khựng<span class="sec-en">(Style &amp; Pacing Watchouts)</span></h3></div>` +
-      `<ul class="clean-list">` +
-      (book.watchouts || []).map((w) => `<li>${w}</li>`).join("") +
-      `</ul>` +
-      `</section>` +
-
-      `<section class="brief-section" id="sec-05">` +
-      `<div class="sec-heading"><span class="sec-num">05</span><h3 class="sec-title">Điểm neo chú ý<span class="sec-en">(What to Watch For)</span></h3></div>` +
-      `<ul class="clean-list">` +
-      (book.anchors || []).map((a) => `<li>${a}</li>`).join("") +
-      `</ul>` +
-      `</section>`;
+    els.readerUtilityBar.innerHTML =
+      `<a class="util-link util-link--primary" href="${escapeHtml(issueUrl)}" target="_blank" rel="noopener noreferrer">Bị khựng ở từ nào? Báo bổ sung →</a>` +
+      `<div class="util-group">${epubLink}${einkLink}</div>`;
 
     const idx = BOOKS.findIndex((b) => b.id === book.id);
     const nextBook = BOOKS.length > 1 ? BOOKS[(idx + 1) % BOOKS.length] : null;
     els.readerFooter.innerHTML =
-      `<span>Khóa ranh giới: ${escapeHtml(book.spoilerBoundary)}</span>` +
+      `<span>Khóa ranh giới: ${escapeHtml(activeBoundary)}</span>` +
       (nextBook
         ? `<button type="button" class="next-book-link" id="next-book-btn" data-next-book="${escapeHtml(nextBook.id)}">Đọc tiếp: ${escapeHtml(nextBook.title)} →</button>`
         : `<span></span>`);
@@ -418,10 +708,9 @@
       });
     }
 
-    setupSectionObserver();
     updateProgress();
 
-    if (anchorId) {
+    if (!gateLocked && anchorId) {
       requestAnimationFrame(() => {
         const target = document.getElementById(anchorId);
         if (target) {
@@ -432,16 +721,19 @@
       });
     } else {
       window.scrollTo({ top: 0, behavior: "auto" });
-      const firstJump = els.sectionJumps.querySelector(".jump-link");
-      if (firstJump) {
-        els.sectionJumps.querySelectorAll(".jump-link").forEach((l) => l.classList.remove("active"));
-        firstJump.classList.add("active");
+      if (!gateLocked) {
+        const firstJump = els.sectionJumps.querySelector(".jump-link");
+        if (firstJump) {
+          els.sectionJumps.querySelectorAll(".jump-link").forEach((l) => l.classList.remove("active"));
+          firstJump.classList.add("active");
+        }
       }
     }
   }
 
   function openShelf() {
     currentBookId = null;
+    currentCheckpointId = null;
     if (jumpObserver) {
       jumpObserver.disconnect();
       jumpObserver = null;
@@ -453,10 +745,10 @@
     updateProgress();
   }
 
-  function navigateToBook(bookId, anchorId) {
-    const targetHash = `#book/${bookId}`;
+  function navigateToBook(bookId, anchorId, cpId) {
+    const targetHash = cpId ? `#book/${bookId}/${cpId}` : `#book/${bookId}`;
     if (location.hash === targetHash) {
-      openBook(bookId, anchorId);
+      openBook(bookId, anchorId, cpId);
     } else {
       window._pendingAnchor = anchorId || null;
       location.hash = targetHash;
@@ -466,10 +758,12 @@
   function handleRoute() {
     const raw = (location.hash || "").replace(/^#/, "");
     if (raw.startsWith("book/")) {
-      const bookId = raw.slice(5).split("/")[0];
+      const parts = raw.slice(5).split("/").filter(Boolean);
+      const bookId = parts[0];
+      const cpId = parts[1] || null;
       const anchor = window._pendingAnchor || null;
       window._pendingAnchor = null;
-      openBook(bookId, anchor);
+      openBook(bookId, anchor, cpId);
       return;
     }
     openShelf();
@@ -480,6 +774,16 @@
     const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
     els.progressBar.style.width = currentBookId ? `${pct.toFixed(1)}%` : "0%";
+  }
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+      return;
+    }
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
   }
 
   function bindEvents() {
@@ -521,6 +825,13 @@
       }
     });
 
+    els.checkpointBar.addEventListener("click", (e) => {
+      const tab = e.target.closest(".cp-tab");
+      if (!tab || !currentBookId) return;
+      const cpId = tab.dataset.cpTab || null;
+      navigateToBook(currentBookId, null, cpId);
+    });
+
     els.searchInput.addEventListener("input", () => {
       searchQuery = els.searchInput.value;
       const hasValue = searchQuery.length > 0;
@@ -545,9 +856,9 @@
     els.quickMatches.addEventListener("click", (e) => {
       const item = e.target.closest(".quick-match-item");
       if (!item) return;
-      const { bookId, anchor } = item.dataset;
+      const { bookId, cpId, anchor } = item.dataset;
       els.quickMatches.hidden = true;
-      navigateToBook(bookId, anchor);
+      navigateToBook(bookId, anchor, cpId || null);
     });
 
     document.addEventListener("click", (e) => {
@@ -618,4 +929,5 @@
   renderFilters();
   bindEvents();
   handleRoute();
+  registerServiceWorker();
 })();

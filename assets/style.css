@@ -17,10 +17,11 @@
   --shadow-sheet: 0 12px 36px rgba(32, 26, 19, 0.07);
   --grain-opacity: 0.028;
 
-  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-ipa: 'Noto Sans IPA', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --body-size: 16.5px;
   --max-width: 980px;
@@ -1187,5 +1188,397 @@ input:focus-visible {
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* v3 Briefing Components: IPA, Deferred Badge, Also Mentioned, Series Recap, Checkpoints, Utility Bar */
+.entry-term-main {
+  display: block;
+}
+
+.entry-ipa {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-ipa);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.deferred-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.also-mentioned-box {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-left: 2px solid var(--border-strong);
+  background: var(--bg-subtle);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.88em;
+  line-height: 1.64;
+  color: var(--text-soft);
+}
+
+.also-mentioned-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-right: 6px;
+}
+
+.also-mentioned-ipa {
+  font-family: var(--font-ipa);
+  font-size: 0.82em;
+  color: var(--text-muted);
+}
+
+.series-recap-box {
+  margin-bottom: 24px;
+  padding: 15px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 7px 7px 0;
+}
+
+.series-recap-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.series-recap-text {
+  font-size: 0.92em;
+  line-height: 1.66;
+  color: var(--text-soft);
+}
+
+/* Checkpoint Milestone Bar */
+.checkpoint-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 14px 0 4px;
+}
+
+.checkpoint-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.cp-tab {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  padding: 6px 12px;
+  font-size: 0.79rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.cp-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.cp-tab.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.cp-tab-meta {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  opacity: 0.78;
+}
+
+.cp-tab svg {
+  flex-shrink: 0;
+}
+
+.cp-relock-wrap {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cp-relock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.cp-relock-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+/* Spoiler Confirmation Gate */
+.checkpoint-gate {
+  text-align: center;
+  padding: 36px 22px;
+  max-width: 52ch;
+  margin: 0 auto;
+}
+
+.gate-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+
+.gate-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+
+.gate-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.gate-desc {
+  font-size: 0.94em;
+  line-height: 1.68;
+  color: var(--text-soft);
+  margin-bottom: 22px;
+}
+
+.gate-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gate-confirm-btn {
+  border: 1px solid var(--text);
+  border-radius: 7px;
+  background: var(--text);
+  color: var(--bg);
+  padding: 9px 18px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.gate-confirm-btn:hover {
+  opacity: 0.88;
+}
+
+.gate-cancel-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-soft);
+  padding: 9px 15px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gate-cancel-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+/* Reader Utility Bar (Feedback + EPUB + E-ink) */
+.reader-utility-bar {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+
+.util-group {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.util-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.util-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.util-link--primary {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+}
+
+.noscript-shelf {
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-sheet);
+}
+
+.noscript-shelf h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.noscript-shelf ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.noscript-shelf a {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .checkpoint-bar {
+    padding-right: 22px;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+
+  .checkpoint-gate {
+    padding: 26px 8px;
+  }
+
+  .reader-utility-bar {
+    padding: 11px 13px;
+  }
+}
+
+/* Print & E-ink PDF export */
+@media print {
+  .paper-grain,
+  #progress-bar,
+  .topbar,
+  .search-dock,
+  .reader-nav,
+  .checkpoint-bar,
+  .section-jumps,
+  .reader-utility-bar,
+  .cp-relock-wrap,
+  .site-footer,
+  .toast,
+  .next-book-link {
+    display: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    line-height: 1.55 !important;
+  }
+
+  .page-wrap,
+  .reader-view {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .brief-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .reader-header {
+    border-bottom: 1.5pt solid #000000 !important;
+    padding-bottom: 12pt !important;
+    margin-bottom: 14pt !important;
+  }
+
+  .reader-boundary-note,
+  .deferred-tag,
+  .series-recap-box,
+  .also-mentioned-box {
+    background: #f5f5f5 !important;
+    color: #000000 !important;
+    border-color: #666666 !important;
+  }
+
+  .brief-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brief-section + .brief-section {
+    border-top: 0.75pt solid #bbbbbb !important;
+    margin-top: 16pt !important;
+    padding-top: 14pt !important;
   }
 }
