@@ -27,8 +27,8 @@
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a href="#shelf" class="brand" id="brand-home-link" aria-label="Quay về Kệ Sách Pre-read Briefing">
-        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4.5 4.25h10.25a3.75 3.75 0 0 1 3.75 3.75v11.75H8.25A3.75 3.75 0 0 1 4.5 16V4.25Z" stroke="currentColor" stroke-width="1.5"/>
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4.5 4.25h10.25a3.75 3.75 0 0 1 3.75 3.75v11.75H8.25A3.75 3.75 0 0 1 4.5 16V4.25Z" stroke="currentColor" stroke-width="1.6"/>
           <path d="M8.5 4.25v12.5" stroke="currentColor" stroke-width="1.3" opacity="0.65"/>
           <circle cx="14" cy="9.75" r="1.75" fill="currentColor"/>
         </svg>
@@ -58,7 +58,7 @@
           type="search"
           id="global-search-input"
           class="search-input"
-          placeholder="Tìm tên sách, tác giả, hoặc từ vựng Kindle (vd: Cootings, Gom Jabbar)..."
+          placeholder="Tìm sách, tác giả, từ vựng..."
           autocomplete="off"
           spellcheck="false"
           aria-label="Tìm kiếm sách và thuật ngữ"
@@ -73,15 +73,17 @@
     <!-- SHELF VIEW -->
     <section class="view" id="shelf-view" aria-label="Danh sách kệ sách">
       <div class="shelf-hero">
-        <p class="shelf-kicker">Ghi chú đọc sách tiếng Anh</p>
         <h1 class="shelf-title">Kệ Sách Pre-read Briefing</h1>
         <p class="shelf-subtitle">
-          Bản định hướng 2 phút, tuyệt đối không spoil trước khi mở Kindle hoặc sách giấy. Nắm nhanh bối cảnh, từ vựng dễ vấp và dàn nhân vật mở màn để đọc liền mạch ngay từ trang đầu.
+          Bản định hướng 2 phút, không spoil trước khi mở Kindle hoặc sách giấy. Nắm nhanh bối cảnh, từ vựng dễ vấp và nhân vật mở màn.
         </p>
 
         <div class="shelf-toolbar">
-          <div class="filter-bar" id="filter-bar" role="group" aria-label="Lọc theo thể loại"></div>
-          <p class="shelf-count" id="shelf-count" aria-live="polite"></p>
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Lọc theo thể loại"></div>
+          <div class="shelf-toolbar-right">
+            <p class="shelf-count" id="shelf-count" aria-live="polite"></p>
+            <button type="button" class="primary-btn" id="open-request-btn">Đề xuất sách mới</button>
+          </div>
         </div>
       </div>
 
@@ -89,22 +91,25 @@
 
       <div class="empty-state" id="shelf-empty-state" hidden>
         <p class="empty-title">Không tìm thấy cuốn sách phù hợp.</p>
-        <p class="empty-note">Thử xóa bộ lọc hoặc tìm bằng một từ khóa tiếng Anh xuất hiện ở đầu sách.</p>
-        <button type="button" class="text-btn" id="reset-filters-btn">Hiện lại toàn bộ kệ sách</button>
+        <p class="empty-note">Thử xóa bộ lọc hoặc gửi yêu cầu để thêm cuốn này vào kệ sách.</p>
+        <div class="empty-actions">
+          <button type="button" class="primary-btn" id="empty-request-btn">Đề xuất cuốn này</button>
+          <button type="button" class="ghost-link-btn" id="reset-filters-btn">Hiện lại toàn bộ kệ sách</button>
+        </div>
       </div>
     </section>
 
     <!-- READER VIEW -->
     <article class="view reader-view" id="reader-view" aria-label="Nội dung bản brief" hidden>
       <nav class="reader-nav" aria-label="Điều hướng kệ sách">
-        <button type="button" class="back-btn" id="back-to-shelf-btn">
+        <button type="button" class="nav-link-btn back-btn" id="back-to-shelf-btn">
           <span aria-hidden="true">←</span>
           <span>Kệ sách</span>
         </button>
 
         <div class="reader-nav-right">
-          <div class="book-switcher" id="book-switcher" aria-label="Chuyển nhanh giữa các cuốn sách"></div>
-          <button type="button" class="copy-btn" id="copy-link-btn" aria-label="Sao chép liên kết bản brief">Sao chép link</button>
+          <select id="book-switcher-select" class="book-select" aria-label="Chuyển nhanh sang cuốn sách khác"></select>
+          <button type="button" class="nav-link-btn copy-btn" id="copy-link-btn" aria-label="Sao chép liên kết bản brief">Sao chép link</button>
         </div>
       </nav>
 
@@ -113,11 +118,11 @@
       <div class="checkpoint-bar" id="checkpoint-bar" role="tablist" aria-label="Các mốc đọc của sách" hidden></div>
 
       <nav class="section-jumps" id="section-jumps" aria-label="Đi tới từng mục trong bản brief">
-        <a href="#sec-01" class="jump-link" data-section="sec-01">01 Bối cảnh</a>
-        <a href="#sec-02" class="jump-link" data-section="sec-02">02 Từ điển</a>
-        <a href="#sec-03" class="jump-link" data-section="sec-03">03 Nhân vật</a>
-        <a href="#sec-04" class="jump-link" data-section="sec-04">04 Cách đọc</a>
-        <a href="#sec-05" class="jump-link" data-section="sec-05">05 Điểm neo</a>
+        <a href="#sec-01" class="jump-link" data-section="sec-01">Bối cảnh</a>
+        <a href="#sec-02" class="jump-link" data-section="sec-02">Từ điển</a>
+        <a href="#sec-03" class="jump-link" data-section="sec-03">Nhân vật</a>
+        <a href="#sec-04" class="jump-link" data-section="sec-04">Cách đọc</a>
+        <a href="#sec-05" class="jump-link" data-section="sec-05">Điểm neo</a>
       </nav>
 
       <div class="brief-sheet" id="brief-sheet"></div>
@@ -146,9 +151,62 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <p>Chỉ giữ thông tin mở màn đã xác minh. Không tiết lộ tình tiết giữa hoặc cuối sách.</p>
-      <p class="footer-meta">Tối ưu cho Kindle &amp; đọc trên điện thoại · <a href="https://github.com/blackcatyfu-ops/pre-read-briefing" target="_blank" rel="noopener noreferrer">GitHub Repo</a></p>
+      <p class="footer-meta">Tối ưu cho Kindle và điện thoại · <button type="button" class="footer-link-btn" id="footer-request-btn">Đề xuất sách mới</button> · <a href="https://github.com/blackcatyfu-ops/pre-read-briefing" target="_blank" rel="noopener noreferrer">GitHub Repo</a></p>
     </div>
   </footer>
+
+  <dialog id="request-book-dialog" class="request-dialog" aria-labelledby="request-dialog-title">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="request-dialog-title">Đề xuất sách mới</h2>
+      <button type="button" class="dialog-close" id="close-request-btn" aria-label="Đóng hộp thoại">×</button>
+    </div>
+    <p class="dialog-desc">Gửi tên sách bạn muốn có bản brief 2 phút không spoil. Form sẽ mở sẵn GitHub Issue hoặc sao chép nhanh yêu cầu.</p>
+
+    <form id="request-book-form" class="request-form">
+      <div class="form-field">
+        <label for="req-title" class="form-label">Tên sách *</label>
+        <input type="text" id="req-title" class="form-input" required placeholder="vd: Project Hail Mary" autocomplete="off">
+      </div>
+
+      <div class="form-field">
+        <label for="req-author" class="form-label">Tác giả</label>
+        <input type="text" id="req-author" class="form-input" placeholder="vd: Andy Weir" autocomplete="off">
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="req-type" class="form-label">Thể loại</label>
+          <select id="req-type" class="form-input form-select">
+            <option value="Tiểu thuyết (Fiction)">Tiểu thuyết (Fiction)</option>
+            <option value="Phi hư cấu (Non-fiction)">Phi hư cấu (Non-fiction)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="req-boundary" class="form-label">Mốc bắt đầu đọc</label>
+          <input type="text" id="req-boundary" class="form-input" placeholder="Mở màn (~5% Kindle)" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="req-notes" class="form-label">Ghi chú thêm</label>
+        <textarea id="req-notes" class="form-input form-textarea" rows="2" placeholder="Ngôn ngữ, bản dịch hoặc điểm dễ vấp..."></textarea>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="submit" class="primary-btn" id="submit-request-btn">Gửi qua GitHub Issue</button>
+        <button type="button" class="ghost-link-btn" id="copy-request-btn">Sao chép yêu cầu</button>
+      </div>
+    </form>
+
+    <div id="recent-requests-wrap" class="recent-requests-wrap" hidden>
+      <div class="recent-requests-head">
+        <span>Đề xuất gần đây trên máy này</span>
+        <button type="button" class="ghost-link-btn" id="clear-requests-btn">Xóa</button>
+      </div>
+      <ul id="recent-requests-list" class="recent-requests-list"></ul>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

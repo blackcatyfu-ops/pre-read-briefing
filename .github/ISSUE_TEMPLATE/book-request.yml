@@ -1,0 +1,35 @@
+name: Đề xuất sách mới (Book Request)
+description: Đề xuất một cuốn sách tiếng Anh muốn thêm vào kệ Pre-read Briefing (không spoil).
+title: "[Book Request] <Tên sách> - <Tác giả>"
+labels: ["book-request"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Tên sách
+      placeholder: "vd: Project Hail Mary"
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Tác giả
+      placeholder: "vd: Andy Weir"
+  - type: dropdown
+    id: book_type
+    attributes:
+      label: Thể loại
+      options:
+        - Tiểu thuyết (Fiction)
+        - Phi hư cấu (Non-fiction)
+  - type: input
+    id: boundary
+    attributes:
+      label: Mốc bắt đầu đọc (% Kindle)
+      placeholder: "vd: Mở màn (~5% Kindle)"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Ghi chú thêm
+      description: Ngôn ngữ, bản dịch, tập nối tiếp hoặc điểm dễ vấp ở đầu sách.
+      placeholder: "vd: Đọc bản Kindle tiếng Anh, muốn có thêm phiên âm IPA cho tên riêng."

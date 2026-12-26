@@ -10,6 +10,7 @@ Trang web tĩnh (vanilla HTML/CSS/JS, không cần bundler) lưu trữ các bả
   - **Series Mode & Checkpoint Tabs:** Tóm tắt nối tiếp từ cuốn trước cho tập 2+, và các mốc đọc tiếp theo cấu trúc Part/Book có khóa bảo vệ `Tôi đã đọc tới mốc này - Mở khóa` lưu trong `localStorage` (tìm kiếm nhanh tuyệt đối không đụng vào mốc đang khóa).
   - **Offline PWA, E-ink & Send-to-Kindle:** Service worker network-first (`sw.js`), font self-host toàn bộ trong `assets/fonts/`, bản HTML tĩnh không cần JS tại `books/<id>.html`, và file `assets/epubs/<id>.epub` có trang cảnh báo trước từng mốc đọc tiếp.
   - **Vòng lặp phản hồi:** Nút `Bị khựng ở từ nào? Báo bổ sung` mở sẵn GitHub Issue mẫu gắn nhãn `glossary-feedback`.
+  - **Đề xuất sách mới:** Nút `Đề xuất sách mới` trên kệ sách (và khi tìm kiếm không có kết quả) mở hộp thoại gửi yêu cầu qua GitHub Issue gắn nhãn `book-request` hoặc sao chép nhanh.
 
 ## Schema v3 (`assets/books.js`)
 
