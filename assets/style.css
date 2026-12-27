@@ -1744,6 +1744,122 @@ textarea:focus-visible {
   }
 }
 
+/* Anonymous Community Book Requests Wishlist */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wishlist-section {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.wishlist-head {
+  margin-bottom: 16px;
+}
+
+.wishlist-title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.wishlist-note {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.wishlist-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.wishlist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+}
+
+.wishlist-item + .wishlist-item {
+  border-top: 1px solid var(--border);
+}
+
+.wishlist-book-info {
+  min-width: 0;
+}
+
+.wishlist-book-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--text);
+}
+
+.wishlist-book-meta {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  padding: 6px 12px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.vote-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.vote-btn.voted {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  cursor: default;
+}
+
+.vote-count {
+  padding-left: 8px;
+  border-left: 1px solid var(--border-strong);
+}
+
+.vote-btn.voted .vote-count {
+  border-left-color: var(--accent);
+}
+
+.vote-btn:disabled {
+  opacity: 0.78;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1764,6 +1880,7 @@ textarea:focus-visible {
   .section-jumps,
   .reader-utility-bar,
   .cp-relock-wrap,
+  .wishlist-section,
   .site-footer,
   .request-dialog,
   .toast,

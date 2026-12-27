@@ -10,7 +10,7 @@ Trang web tĩnh (vanilla HTML/CSS/JS, không cần bundler) lưu trữ các bả
   - **Series Mode & Checkpoint Tabs:** Tóm tắt nối tiếp từ cuốn trước cho tập 2+, và các mốc đọc tiếp theo cấu trúc Part/Book có khóa bảo vệ `Tôi đã đọc tới mốc này - Mở khóa` lưu trong `localStorage` (tìm kiếm nhanh tuyệt đối không đụng vào mốc đang khóa).
   - **Offline PWA, E-ink & Send-to-Kindle:** Service worker network-first (`sw.js`), font self-host toàn bộ trong `assets/fonts/`, bản HTML tĩnh không cần JS tại `books/<id>.html`, và file `assets/epubs/<id>.epub` có trang cảnh báo trước từng mốc đọc tiếp.
   - **Vòng lặp phản hồi:** Nút `Bị khựng ở từ nào? Báo bổ sung` mở sẵn GitHub Issue mẫu gắn nhãn `glossary-feedback`.
-  - **Đề xuất sách mới:** Nút `Đề xuất sách mới` trên kệ sách (và khi tìm kiếm không có kết quả) mở hộp thoại gửi yêu cầu qua GitHub Issue gắn nhãn `book-request` hoặc sao chép nhanh.
+  - **Đề xuất sách mới (ẩn danh, không cần đăng nhập):** Nút `Đề xuất sách mới` trên kệ sách (và khi tìm kiếm không có kết quả) gửi trực tiếp yêu cầu ẩn danh tới API Google Cloud Run + Firestore (`api/`). Nếu sách đã có người đề xuất, hệ thống tự động cộng thêm 1 phiếu ưu tiên và hiển thị ngay trong mục **Sách đang được đề xuất** trên trang kệ sách.
 
 ## Schema v3 (`assets/books.js`)
 

@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection book_requests (ID: normalized title slug, 1..80 chars)
+//   fields: title (string, 1..140, required), author (string, 0..100),
+//   bookType (string, allowlisted), boundary (string, 0..120),
+//   notes (string, 0..300), votes (int >= 1), status (string: pending|added),
+//   createdAt (string ISO-8601), updatedAt (string ISO-8601).
+//
+// Access Matrix:
+// - book_requests: server-only via Cloud Run backend (api/server.mjs using @google-cloud/firestore ADC).
+//   Direct client/browser SDK get, list, create, update, delete: DENIED for all principals.
+// - All other paths: DENIED by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /book_requests/{requestId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

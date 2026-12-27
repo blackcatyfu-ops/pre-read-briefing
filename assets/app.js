@@ -3,10 +3,12 @@
 
   const BOOKS = Array.isArray(window.PRE_READ_BOOKS) ? window.PRE_READ_BOOKS : [];
   const REPO_ISSUES_NEW = "https://github.com/blackcatyfu-ops/pre-read-briefing/issues/new";
+  const REQUEST_API_BASE = "https://pre-read-requests-api-376151538142.asia-east1.run.app";
   const STORAGE_THEME = "prb-theme";
   const STORAGE_FONT = "prb-font-size";
   const STORAGE_CHECKPOINTS = "prb-checkpoints-v1";
   const STORAGE_REQUESTS = "prb-book-requests";
+  const STORAGE_VOTED = "prb-voted-requests";
   const FONT_MIN = 15;
   const FONT_MAX = 21;
   const FONT_DEFAULT = 16.5;
@@ -28,6 +30,8 @@
     shelfCount: document.getElementById("shelf-count"),
     booksGrid: document.getElementById("books-grid"),
     shelfEmpty: document.getElementById("shelf-empty-state"),
+    wishlistSection: document.getElementById("wishlist-section"),
+    wishlistList: document.getElementById("wishlist-list"),
     emptyRequestBtn: document.getElementById("empty-request-btn"),
     resetFiltersBtn: document.getElementById("reset-filters-btn"),
     openRequestBtn: document.getElementById("open-request-btn"),
@@ -50,6 +54,8 @@
     reqType: document.getElementById("req-type"),
     reqBoundary: document.getElementById("req-boundary"),
     reqNotes: document.getElementById("req-notes"),
+    reqWebsite: document.getElementById("req-website"),
+    submitRequestBtn: document.getElementById("submit-request-btn"),
     copyRequestBtn: document.getElementById("copy-request-btn"),
     recentRequestsWrap: document.getElementById("recent-requests-wrap"),
     recentRequestsList: document.getElementById("recent-requests-list"),
@@ -846,6 +852,109 @@
       .join("");
   }
 
+  let communityItems = [];
+  let communityLoaded = false;
+
+  function getVotedIds() {
+    try {
+      const raw = localStorage.getItem(STORAGE_VOTED);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function markVoted(id) {
+    if (!id) return;
+    const list = getVotedIds();
+    if (!list.includes(id)) {
+      list.push(id);
+      try {
+        localStorage.setItem(STORAGE_VOTED, JSON.stringify(list.slice(-100)));
+      } catch (_) {}
+    }
+  }
+
+  function renderCommunityWishlist(items) {
+    if (!els.wishlistSection || !els.wishlistList) return;
+    const list = Array.isArray(items) ? items : [];
+    if (list.length === 0) {
+      els.wishlistSection.hidden = true;
+      els.wishlistList.innerHTML = "";
+      return;
+    }
+    const voted = new Set(getVotedIds());
+    els.wishlistList.innerHTML = list
+      .map((item) => {
+        const isVoted = voted.has(item.id);
+        const metaParts = [item.author, item.bookType, item.boundary].filter(Boolean);
+        const meta = metaParts.join(" · ");
+        const count = Number(item.votes) || 1;
+        return (
+          `<li class="wishlist-item">` +
+          `<div class="wishlist-book-info">` +
+          `<p class="wishlist-book-title">${escapeHtml(item.title)}</p>` +
+          (meta ? `<p class="wishlist-book-meta">${escapeHtml(meta)}</p>` : "") +
+          `</div>` +
+          `<button type="button" class="vote-btn${isVoted ? " voted" : ""}" data-vote-id="${escapeHtml(item.id)}"${isVoted ? " disabled aria-pressed=\"true\"" : " aria-pressed=\"false\""} aria-label="${isVoted ? "Đã ủng hộ" : "Cộng 1 phiếu ưu tiên cho"} ${escapeHtml(item.title)}">` +
+          `<span>${isVoted ? "Đã +1" : "+1"}</span>` +
+          `<span class="vote-count">${count}</span>` +
+          `</button>` +
+          `</li>`
+        );
+      })
+      .join("");
+    els.wishlistSection.hidden = false;
+  }
+
+  async function loadCommunityRequests() {
+    if (!REQUEST_API_BASE || !els.wishlistSection) return;
+    try {
+      const res = await fetch(`${REQUEST_API_BASE}/api/requests`, { method: "GET" });
+      if (!res.ok) return;
+      const json = await res.json();
+      communityItems = Array.isArray(json.items) ? json.items : [];
+      communityLoaded = true;
+      renderCommunityWishlist(communityItems);
+    } catch (_) {
+      // Fail silently when offline or unreachable
+    }
+  }
+
+  async function voteCommunityRequest(id, btn) {
+    if (!id || !btn || btn.disabled) return;
+    if (getVotedIds().includes(id)) return;
+    btn.disabled = true;
+    try {
+      const res = await fetch(`${REQUEST_API_BASE}/api/requests/${encodeURIComponent(id)}/vote`, {
+        method: "POST"
+      });
+      if (res.status === 429) {
+        btn.disabled = false;
+        showToast("Bạn gửi hơi nhanh - vui lòng thử lại sau ít phút.");
+        return;
+      }
+      if (!res.ok) {
+        btn.disabled = false;
+        showToast("Không thể cộng phiếu lúc này.");
+        return;
+      }
+      const json = await res.json();
+      markVoted(id);
+      if (json.item) {
+        const idx = communityItems.findIndex((x) => x.id === id);
+        if (idx >= 0) communityItems[idx] = json.item;
+        communityItems.sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0));
+      }
+      renderCommunityWishlist(communityItems);
+      showToast("Đã cộng 1 phiếu ưu tiên.");
+    } catch (_) {
+      btn.disabled = false;
+      showToast("Không kết nối được máy chủ lúc này.");
+    }
+  }
+
   function getRequestFormData() {
     const dateStr = new Date().toISOString().slice(0, 10);
     return {
@@ -854,6 +963,7 @@
       type: (els.reqType.value || "Tiểu thuyết (Fiction)").trim(),
       boundary: (els.reqBoundary.value || "").trim() || "Mở màn (~5% Kindle)",
       notes: (els.reqNotes.value || "").trim(),
+      website: els.reqWebsite ? (els.reqWebsite.value || "").trim() : "",
       date: dateStr
     };
   }
@@ -868,30 +978,6 @@
     ]
       .filter(Boolean)
       .join("\n");
-  }
-
-  function buildBookRequestIssueUrl(data) {
-    const titlePart = data.author ? `${data.title} - ${data.author}` : data.title;
-    const issueTitle = `[Book Request] ${titlePart}`;
-    const bodyLines = [
-      "### Thông tin sách đề xuất",
-      `- **Tên sách:** ${data.title}`,
-      `- **Tác giả:** ${data.author || "Chưa rõ"}`,
-      `- **Thể loại:** ${data.type}`,
-      `- **Mốc bắt đầu đọc (% Kindle):** ${data.boundary}`,
-      `- **Ghi chú thêm:** ${data.notes || "Không có"}`,
-      "",
-      "### Checklist biên soạn v3",
-      "- [ ] Xác minh % Kindle, cảnh mốc mở màn, không spoil",
-      "- [ ] Viết bản brief 250 - 400 từ kèm phiên âm IPA",
-      "- [ ] Thêm vào `assets/books.js`, chạy `node scripts/build.mjs` và `node scripts/validate.mjs`"
-    ];
-    const params = new URLSearchParams({
-      labels: "book-request",
-      title: issueTitle,
-      body: bodyLines.join("\n")
-    });
-    return `${REPO_ISSUES_NEW}?${params.toString()}`;
   }
 
   function openRequestDialog(prefillTitle) {
@@ -1063,16 +1149,67 @@
     }
 
     if (els.requestForm) {
-      els.requestForm.addEventListener("submit", (e) => {
+      els.requestForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!els.requestForm.reportValidity()) return;
         const data = getRequestFormData();
-        const url = buildBookRequestIssueUrl(data);
-        saveRequest(data);
-        window.open(url, "_blank", "noopener,noreferrer");
-        els.requestForm.reset();
-        closeRequestDialog();
-        showToast("Đã mở form đề xuất trên GitHub.");
+        const btn = els.submitRequestBtn;
+        const originalLabel = btn ? btn.textContent : "";
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Đang gửi...";
+        }
+        try {
+          const res = await fetch(`${REQUEST_API_BASE}/api/requests`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: data.title,
+              author: data.author,
+              bookType: data.type,
+              boundary: data.boundary,
+              notes: data.notes,
+              website: data.website
+            })
+          });
+          if (res.status === 429) {
+            showToast("Bạn gửi hơi nhanh - vui lòng thử lại sau ít phút.");
+            return;
+          }
+          if (!res.ok) {
+            showToast("Không gửi được đề xuất lúc này. Hãy thử lại sau.");
+            return;
+          }
+          const json = await res.json();
+          saveRequest(data);
+          if (json.item && json.item.id) {
+            markVoted(json.item.id);
+          }
+          await loadCommunityRequests();
+          els.requestForm.reset();
+          closeRequestDialog();
+          showToast(
+            json.action === "voted"
+              ? "Cuốn này đã có trong danh sách - đã cộng thêm 1 phiếu ưu tiên."
+              : "Đã gửi đề xuất ẩn danh thành công."
+          );
+        } catch (_) {
+          saveRequest(data);
+          showToast("Không kết nối được máy chủ - bạn có thể dùng nút Sao chép yêu cầu.");
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = originalLabel || "Gửi đề xuất ẩn danh";
+          }
+        }
+      });
+    }
+
+    if (els.wishlistList) {
+      els.wishlistList.addEventListener("click", (e) => {
+        const btn = e.target.closest(".vote-btn");
+        if (!btn) return;
+        voteCommunityRequest(btn.dataset.voteId, btn);
       });
     }
 
@@ -1086,7 +1223,7 @@
           await navigator.clipboard.writeText(text);
           showToast("Đã sao chép yêu cầu đề xuất sách.");
         } catch (_) {
-          showToast("Không thể tự sao chép. Hãy dùng nút gửi GitHub Issue.");
+          showToast("Không thể tự sao chép trên trình duyệt này.");
         }
       });
     }
@@ -1138,5 +1275,6 @@
   renderRecentRequests();
   bindEvents();
   handleRoute();
+  loadCommunityRequests();
   registerServiceWorker();
 })();

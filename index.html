@@ -97,6 +97,14 @@
           <button type="button" class="ghost-link-btn" id="reset-filters-btn">Hiện lại toàn bộ kệ sách</button>
         </div>
       </div>
+
+      <section class="wishlist-section" id="wishlist-section" aria-labelledby="wishlist-title" hidden>
+        <div class="wishlist-head">
+          <h2 class="wishlist-title" id="wishlist-title">Sách đang được đề xuất</h2>
+          <p class="wishlist-note">Đề xuất ẩn danh từ độc giả. Bấm +1 để ưu tiên cuốn bạn muốn đọc sớm.</p>
+        </div>
+        <ul class="wishlist-list" id="wishlist-list"></ul>
+      </section>
     </section>
 
     <!-- READER VIEW -->
@@ -160,9 +168,11 @@
       <h2 class="dialog-title" id="request-dialog-title">Đề xuất sách mới</h2>
       <button type="button" class="dialog-close" id="close-request-btn" aria-label="Đóng hộp thoại">×</button>
     </div>
-    <p class="dialog-desc">Gửi tên sách bạn muốn có bản brief 2 phút không spoil. Form sẽ mở sẵn GitHub Issue hoặc sao chép nhanh yêu cầu.</p>
+    <p class="dialog-desc">Gửi ẩn danh tên sách bạn muốn có bản brief 2 phút không spoil. Không cần đăng nhập; nếu sách đã có người đề xuất, hệ thống sẽ tự cộng thêm 1 phiếu ưu tiên.</p>
 
     <form id="request-book-form" class="request-form">
+      <input type="text" id="req-website" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
       <div class="form-field">
         <label for="req-title" class="form-label">Tên sách *</label>
         <input type="text" id="req-title" class="form-input" required placeholder="vd: Project Hail Mary" autocomplete="off">
@@ -194,7 +204,7 @@
       </div>
 
       <div class="dialog-actions">
-        <button type="submit" class="primary-btn" id="submit-request-btn">Gửi qua GitHub Issue</button>
+        <button type="submit" class="primary-btn" id="submit-request-btn">Gửi đề xuất ẩn danh</button>
         <button type="button" class="ghost-link-btn" id="copy-request-btn">Sao chép yêu cầu</button>
       </div>
     </form>
