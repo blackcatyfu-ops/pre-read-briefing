@@ -876,5 +876,69 @@ window.PRE_READ_BOOKS = [
         ]
       }
     ]
+  },
+  {
+    id: "project-hail-mary",
+    title: "Project Hail Mary",
+    author: "Andy Weir",
+    year: 2021,
+    type: "fiction",
+    genres: ["Sci-Fi"],
+    cover: "assets/covers/project-hail-mary.webp",
+    epub: "assets/epubs/project-hail-mary.epub",
+    readTime: "~2 phút đọc",
+    spoilerBoundary: "~6% Kindle - Hết Chapter 2 (sau thí nghiệm con lắc, hồi ức về Marissa và bản tin ArcLight, trước khi bước sang Chapter 3)",
+    updatedAt: "2026-12-27",
+    teaser: "Tỉnh dậy trong buồng bệnh tròn xoe với hai thi thể bên cạnh và ký ức trống rỗng, người đàn ông lạ vẫn giữ nguyên phản xạ tính toán sắc bén của một nhà khoa học.",
+    context: "Khoa học viễn tưởng cứng mở màn khép kín: nhân vật chính tỉnh dậy sau cơn hôn mê dài cạnh hai thi thể, không nhớ nổi tên mình. Góc kể ngôi thứ nhất xen hiện tại với các mảnh hồi ức ngắn về Trái Đất.",
+    glossary: [
+      {
+        term: "The Petrova line / Petrova problem",
+        ipa: "/pəˈtroʊvə/",
+        def: "Dải phát xạ bất thường giữa Mặt Trời và sao Kim gắn với hiện tượng Mặt Trời mờ dần, đặt theo tên <strong>Petrova</strong> (đài Pulkovo)."
+      },
+      {
+        term: "Project ArcLight",
+        def: "Sứ mệnh thăm dò sao Kim trong bản tin NASA, điều tra các chấm đen bất thường trên dải Petrova."
+      },
+      {
+        term: "Centrifuge & pendulum test",
+        def: "Phép tự chế con lắc đo dao động để kiểm chứng giả thuyết máy ly tâm tạo trọng lực giả."
+      },
+      {
+        term: "1.5 Gs",
+        def: "Gia tốc trọng lực nặng gấp rưỡi Trái Đất đo được khi thả rơi vật thử."
+      },
+      {
+        term: "Angular anomaly",
+        deferred: true,
+        def: "Cảnh báo kỹ thuật cuối Chapter 2; ý nghĩa sẽ rõ ở chương tiếp theo."
+      }
+    ],
+    cast: [
+      {
+        name: "Người kể chuyện (Ryland Grace)",
+        ipa: "/ˈraɪlənd ɡreɪs/",
+        role: "Mở màn chưa nhớ tên (bìa sách gọi Ryland Grace); dần nhớ lại nghề giáo viên khoa học cấp hai, độc thân."
+      },
+      {
+        name: "Marissa",
+        role: "Bạn thân làm ở Bộ Năng lượng Mỹ trong hồi ức bữa tối quán <strong>Murphy's</strong> về hiện tượng Mặt Trời suy giảm."
+      },
+      {
+        name: "Hệ thống máy tính & cánh tay robot",
+        role: "Kiểm tra tri giác bằng phép cộng đơn giản, cấp thức ăn định mức và khóa cửa chờ danh tính."
+      }
+    ],
+    watchouts: [
+      "<strong>Hai dòng thời gian:</strong> Hiện tại trong buồng kín xen lẫn hồi ức giúp ghép dần bối cảnh Trái Đất.",
+      "<strong>Vật lý trực quan:</strong> Phép đo đi kèm độc thoại hài hước; nếu ngại công thức, cứ nắm kết luận.",
+      "<strong>Nhịp mở màn:</strong> Hai chương đầu gói gọn trong không gian hẹp rồi mở rộng dần quy mô ở các chương sau."
+    ],
+    anchors: [
+      "Khoảng vênh giữa trí nhớ cá nhân trống rỗng và phản xạ khoa học vẫn sắc bén.",
+      "Lối giải đố từng bước từ quan sát trực tiếp thay vì giảng giải sẵn bối cảnh.",
+      "Chất hài hước khô khan và thực tế giữa tình thế bất trắc."
+    ]
   }
 ];

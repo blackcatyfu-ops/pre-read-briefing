@@ -878,7 +878,11 @@
 
   function renderCommunityWishlist(items) {
     if (!els.wishlistSection || !els.wishlistList) return;
-    const list = Array.isArray(items) ? items : [];
+    const publishedIds = new Set(BOOKS.map((b) => b.id));
+    const publishedTitles = new Set(BOOKS.map((b) => normalize(b.title)));
+    const list = (Array.isArray(items) ? items : []).filter(
+      (item) => !publishedIds.has(item.id) && !publishedTitles.has(normalize(item.title || ""))
+    );
     if (list.length === 0) {
       els.wishlistSection.hidden = true;
       els.wishlistList.innerHTML = "";
